@@ -320,22 +320,24 @@ main {
         padding: 60px 24px;
     }
 }
-/* 7. Pillar icons */
 
+/* 7. Pillar icons */
 .pillar-icon {
     width: 80px;
     height: 80px;
     margin: 0 auto 20px;
-    background-color: #F5EFE3;
+
+    /* Shaded circular background */
+    background-color: #F0E6D2;
     border-radius: 50%;
 
-    /* Center the icon inside the circle */
+    /* Center the icon */
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
-/* SVG icon appearance */
+/* Gold SVG icon appearance */
 .pillar-icon svg {
     width: 36px;
     height: 36px;
