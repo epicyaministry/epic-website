@@ -1,0 +1,321 @@
+/* EPIC brand colors */
+:root {
+    --gold: #A87519;
+    --light-gold: #D4B477;
+    --ivory: #FAF7F0;
+    --charcoal: #1C1C1C;
+    --white: #FFFFFF;
+    --gray: #666666;
+}
+
+/* 1. General styling */
+body {
+    /* This is the margin from the edge of the web page */
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: var(--ivory);
+    color: var(--charcoal);
+}
+
+/* 2. Header and navigation */
+header {
+    background-color: var(--charcoal);
+    padding: 20px;
+}
+/* Position logo and menu */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+/* Navigating link appearance */
+nav a {
+    color: var(--white);
+    text-decoration: none;
+}
+/* Navigation hover effect */
+nav a:hover {
+    color: var(--light-gold);
+}
+/* Arrange links horizontally */
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 25px;
+}
+
+/* 3. Main content */
+main {
+    padding: 0;
+}
+
+/* EPIC logo styling */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.brand img {
+    width: 65px;
+    height: auto;
+}
+.brand span {
+    font-family: Georgia, sans-serif;
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    color: var(--light-gold);
+}
+
+/* 4. Hero section */
+.hero {
+    background-color: var(--charcoal);
+    background-image: url("assets/images/hero-background.jpg");
+        linear-gradient(
+            rgba(0,0,0,0.80),
+            rgba(0,0,0,0.35),
+            rgba(0,0,0,0.05)
+        ), 
+        url("assets/images/hero-background.jpg");
+    /* Background size and positioning */
+    background-size: cover;
+    background-position: right center;
+    background-repeat: no-repeat;
+    /* Hero dimensions */
+    color: var(--white);
+    min-height: 80vh;
+    box-sizing: border-box;
+    /* Hero content and alignment */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: left;
+    padding: 60px 6%;
+}
+/* Hero typography */
+.hero-label {
+    color: var(--light-gold);
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 13px;
+}
+.hero h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(36px, 5vw, 72px);
+    max-width: 650px;
+    font-weight: normal;
+    margin: 20px 0;
+}
+.hero h1 span {
+    color: var(--light-gold);
+    font-style: italic;
+}
+.hero-description {
+    max-width: 550px;
+    font-size: 18px;
+    line-height: 1.7;
+}
+/* Hero buttons */
+.hero-buttons {
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 25px;
+}
+.btn-primary,
+.btn-secondary {
+    padding: 14px 28px;
+    text-decoration: none;
+    font-weight: bold;
+    border: 1px solid var(--light-gold);
+    transition: 0.3s;
+}
+.btn-primary {
+    background-color: var(--light-gold);
+    color: var(--charcoal);
+}
+.btn-secondary {
+    background-color: transparent;
+    color: var(--light-gold);
+}
+.btn-primary:hover {
+    background-color: var(--white);
+}
+.btn-secondary:hover {
+    background-color: var(--light-gold);
+    color: var(--charcoal);
+}
+
+/* 5. Responsive navigation */
+
+/* Hide hamburger button on desktop */
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--light-gold);
+    font-size: 30px;
+    cursor: pointer;
+}
+
+/* Mobile screen styling */
+@media (max-width: 768px) {
+
+    /* Show hamburger button */
+    .menu-toggle {
+        display: block;
+    }
+
+    /* Allow navigation to wrap */
+    nav {
+        flex-wrap: wrap;
+    }
+
+    /* Hide navigation links initially */
+    nav ul {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        gap: 20px;
+        padding-top: 25px;
+    }
+
+    /* Show links when menu is active */
+    nav ul.active {
+        display: flex;
+    }
+}
+/* Mobile hero section */
+@media (max-width: 768px) {
+
+    .hero {
+        min-height: 75vh;
+        padding: 50px 24px;
+        background-position: 70% center;
+        align-items: center;
+        text-align: center;
+
+        /* Darker overlay for mobile readability */
+        background-image:
+            linear-gradient(
+                rgba(0, 0, 0, 0.65),
+                rgba(0, 0, 0, 0.80)
+            ),
+            url("assets/images/hero-background.jpg");
+    }
+
+    .hero h1 {
+        font-size: clamp(32px, 9vw, 48px);
+    }
+
+    .hero-description {
+        font-size: 16px;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+}
+
+/* 6. About EPIC section */
+
+.about {
+    background-color: var(--ivory);
+    padding: 90px 6%;
+    text-align: center;
+}
+
+/* Reusable section label */
+.section-label {
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* About heading */
+.about h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 4vw, 48px);
+    font-weight: normal;
+}
+
+/* Decorative gold line */
+.gold-divider {
+    width: 60px;
+    height: 2px;
+    background-color: var(--gold);
+    margin: 25px auto;
+}
+
+/* About description */
+.about-description {
+    max-width: 750px;
+    margin: 25px auto;
+    font-size: 18px;
+    line-height: 1.8;
+    color: var(--gray);
+}
+
+.about h3 {
+    font-family: Georgia, serif;
+    font-size: 30px;
+    font-weight: normal;
+    margin-top: 60px;
+}
+/* Four pillars grid */
+.pillars {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    max-width: 1200px;
+    margin: 40px auto 0;
+}
+
+/* Individual pillar cards */
+.pillar {
+    background-color: var(--white);
+    border: 1px solid #E5DCCB;
+    padding: 35px 25px;
+    transition: 0.3s;
+}
+
+.pillar h4 {
+    font-family: Georgia, serif;
+    color: var(--gold);
+    font-size: 25px;
+    margin: 15px 0;
+}
+
+.pillar p {
+    color: var(--gray);
+    line-height: 1.7;
+}
+
+/* Card hover effect */
+.pillar:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+/* Tablet layout */
+@media (max-width: 1024px) {
+    .pillars {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Small mobile layout */
+@media (max-width: 480px) {
+    .pillars {
+        grid-template-columns: 1fr;
+    }
+
+    .about {
+        padding: 60px 24px;
+    }
+}
