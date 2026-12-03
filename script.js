@@ -16,3 +16,5 @@ menuToggle.addEventListener("click", function () {
     // Update accessibility information
     menuToggle.setAttribute("aria-expanded", isOpen);
 });
+// Initialize Lucide SVG icons
+lucide.createIcons();

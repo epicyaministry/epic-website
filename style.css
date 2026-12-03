@@ -72,8 +72,9 @@ main {
 /* 4. Hero section */
 .hero {
     background-color: var(--charcoal);
-    background-image: url("assets/images/hero-background.jpg");
+    background-image:
         linear-gradient(
+            to right,
             rgba(0,0,0,0.80),
             rgba(0,0,0,0.35),
             rgba(0,0,0,0.05)
@@ -318,4 +319,26 @@ main {
     .about {
         padding: 60px 24px;
     }
+}
+/* 7. Pillar icons */
+
+.pillar-icon {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 20px;
+    background-color: #F5EFE3;
+    border-radius: 50%;
+
+    /* Center the icon inside the circle */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* SVG icon appearance */
+.pillar-icon svg {
+    width: 36px;
+    height: 36px;
+    color: var(--gold);
+    stroke-width: 1.5;
 }
