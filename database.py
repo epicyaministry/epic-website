@@ -31,22 +31,36 @@ def initialize_database():
     cursor = connection.cursor()
 
     # Create the members table
+        # Create the EPIC servers table
     cursor.execute("""
-        CREATE TABLE IF NOT EXISTS members (
+        CREATE TABLE IF NOT EXISTS servers (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
+
             first_name TEXT NOT NULL,
-last_name TEXT NOT NULL,
-username TEXT NOT NULL COLLATE NOCASE UNIQUE,
-email TEXT NOT NULL COLLATE NOCASE UNIQUE,
-            phone TEXT NOT NULL,
-            age INTEGER NOT NULL CHECK(age BETWEEN 18 AND 35),
-            city TEXT,
-            language TEXT NOT NULL,
-            parish TEXT,
-            referral TEXT,
-            expectations TEXT,
-            consent INTEGER NOT NULL CHECK(consent = 1),
-            status TEXT NOT NULL DEFAULT 'pending',
+
+            last_name TEXT NOT NULL,
+
+            username TEXT NOT NULL COLLATE NOCASE UNIQUE,
+
+            email TEXT NOT NULL COLLATE NOCASE UNIQUE,
+
+            password_hash TEXT,
+
+            role TEXT NOT NULL DEFAULT 'server'
+                CHECK(role IN (
+                    'administrator',
+                    'coordinator',
+                    'subcoordinator',
+                    'server'
+                )),
+
+            status TEXT NOT NULL DEFAULT 'invited'
+                CHECK(status IN (
+                    'invited',
+                    'active',
+                    'inactive'
+                )),
+
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         )
     """)
