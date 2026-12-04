@@ -1,6 +1,7 @@
 # Import Flask modules
-from flask import Flask, render_template, request
-from flask import Flask, render_template, request, redirect, url_for
+from flask import Flask, render_template, request, redirect, url_for, Response
+import os
+import hmac
 
 # Import database modules
 import sqlite3
@@ -8,6 +9,52 @@ from database import DATABASE_PATH
 
 # Create the EPIC application
 app = Flask(__name__)
+# Online preview configuration
+PREVIEW_MODE = (
+    os.getenv("PREVIEW_MODE", "").lower() == "true"
+    or os.getenv("RENDER") == "true"
+)
+
+app.config["SECRET_KEY"] = os.getenv("SECRET_KEY")
+
+# Protect the online development preview
+@app.before_request
+def protect_preview():
+
+    # Allow normal local development
+    if not PREVIEW_MODE:
+        return None
+
+    username = os.getenv("PREVIEW_USERNAME")
+    password = os.getenv("PREVIEW_PASSWORD")
+
+    # Prevent access if credentials are missing
+    if not username or not password:
+        return Response("Preview unavailable.", status=503)
+
+    auth = request.authorization
+
+    # Verify the preview credentials
+    if (
+        auth
+        and auth.type == "basic"
+        and hmac.compare_digest(
+            (auth.username or "").encode(), username.encode()
+        )
+        and hmac.compare_digest(
+            (auth.password or "").encode(), password.encode()
+        )
+    ):
+        return None
+
+    # Request username and password
+    return Response(
+        "Welcome to the EPIC Website Preview.",
+        status=401,
+        headers={
+            "WWW-Authenticate": 'Basic realm="EPIC Preview"'
+        }
+    )
 
 # Homepage
 @app.route("/")
@@ -29,7 +76,13 @@ def join():
 # Receive and save membership registrations
 @app.route("/register", methods=["POST"])
 def register():
-
+    # Disable membership submissions during online preview
+    if PREVIEW_MODE:
+        return registration_error(
+            "Membership registration is disabled during "
+            "the website preview.",
+            403
+        )
     # Retrieve submitted form information
     first_name = request.form.get("first_name", "").strip()
     last_name = request.form.get("last_name", "").strip()
