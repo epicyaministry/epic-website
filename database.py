@@ -1,11 +1,20 @@
 # Import database and file management libraries
 import sqlite3
+import os
 from pathlib import Path
 
 # Define the private database location
 BASE_DIR = Path(__file__).resolve().parent
-DATABASE_PATH = BASE_DIR / "instance" / "epic.db"
+# Enable demonstration mode only on Render
+DEMO_MODE = (
+    os.getenv("RENDER") == "true"
+    and os.getenv("DEMO_MODE", "").lower() == "true"
+)
 
+# Keep demonstration and development databases separate
+DATABASE_PATH = BASE_DIR / "instance" / (
+    "epic_demo.db" if DEMO_MODE else "epic.db"
+)
 
 # Create and initialize the database
 def initialize_database():

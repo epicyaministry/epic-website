@@ -1,4 +1,6 @@
 # Import Flask modules
+from multiprocessing import connection
+
 from flask import (
     Flask, render_template, request,
     redirect, url_for, Response, session
@@ -29,10 +31,16 @@ from migrate_usernames import generate_username
 
 # Import database modules
 import sqlite3
-from database import DATABASE_PATH
+from database import DATABASE_PATH, DEMO_MODE
+from demo_setup import initialize_demo
 
 # Create the EPIC application
 app = Flask(__name__)
+
+# Initialize the separate demonstration database on Render
+if DEMO_MODE:
+    initialize_demo()
+
 # Online preview configuration
 PREVIEW_MODE = (
     os.getenv("PREVIEW_MODE", "").lower() == "true"
@@ -66,50 +74,57 @@ limiter = Limiter(
 )
 
 # Protect the online development preview
+# Protect the online website preview
 @app.before_request
 def protect_preview():
 
-    # Allow normal local development
     if not PREVIEW_MODE:
         return None
 
-    # Disable all portal routes during online preview
-    if request.path == "/servers" or request.path.startswith("/servers/"):
+    # Retrieve preview credentials
+    username = os.getenv("PREVIEW_USERNAME", "")
+    password = os.getenv("PREVIEW_PASSWORD", "")
+
+    # Prevent access if credentials are missing
+    if not username or not password:
+        return Response(
+            "Preview configuration unavailable.",
+            status=503
+        )
+
+    # Verify website preview authentication
+    auth = request.authorization
+
+    if (
+        not auth
+        or not hmac.compare_digest(
+            (auth.username or "").encode("utf-8"),
+            username.encode("utf-8")
+        )
+        or not hmac.compare_digest(
+            (auth.password or "").encode("utf-8"),
+            password.encode("utf-8")
+        )
+    ):
+        return Response(
+            "Authentication required.",
+            status=401,
+            headers={
+                "WWW-Authenticate": 'Basic realm="EPIC Preview"'
+            }
+        )
+
+    # Block the portal unless demonstration mode is enabled
+    if (
+        request.path == "/servers"
+        or request.path.startswith("/servers/")
+    ) and not DEMO_MODE:
         return Response(
             "Portal unavailable during preview.",
             status=403
         )
 
-    username = os.getenv("PREVIEW_USERNAME")
-    password = os.getenv("PREVIEW_PASSWORD")
-
-    # Prevent access if credentials are missing
-    if not username or not password:
-        return Response("Preview unavailable.", status=503)
-
-    auth = request.authorization
-
-    # Verify the preview credentials
-    if (
-        auth
-        and auth.type == "basic"
-        and hmac.compare_digest(
-            (auth.username or "").encode(), username.encode()
-        )
-        and hmac.compare_digest(
-            (auth.password or "").encode(), password.encode()
-        )
-    ):
-        return None
-
-    # Request username and password
-    return Response(
-        "Welcome to the EPIC Website Preview.",
-        status=401,
-        headers={
-            "WWW-Authenticate": 'Basic realm="EPIC Preview"'
-        }
-    )
+    return None
 
 # Homepage
 @app.route("/")
@@ -124,9 +139,9 @@ def home():
 def server_login():
 
     # Keep portal authentication local during development
-    if PREVIEW_MODE:
+    if PREVIEW_MODE and not DEMO_MODE:
         return Response(
-            "The Servers Portal is not available online yet.",
+            "Portal unavailable during preview.",
             status=403
         )
 
@@ -176,7 +191,7 @@ def server_login():
 def server_dashboard():
 
     # Prevent online portal access during development
-    if PREVIEW_MODE:
+    if PREVIEW_MODE and not DEMO_MODE:
         return Response(
             "Portal unavailable during preview.",
             status=403
@@ -257,7 +272,7 @@ def server_dashboard():
 def manage_servers():
 
     # Prevent access during online preview
-    if PREVIEW_MODE:
+    if PREVIEW_MODE and not DEMO_MODE:
         return Response(
             "Portal unavailable during preview.",
             status=403
@@ -321,6 +336,12 @@ def manage_servers():
 @admin_required
 def add_server():
 
+    # Prevent account creation in the online demonstration
+    if DEMO_MODE:
+        return Response(
+            "Account creation is disabled in demonstration mode.",
+            status=403
+        )
     # Connect to the database
     connection = sqlite3.connect(DATABASE_PATH)
     connection.row_factory = sqlite3.Row
@@ -565,7 +586,7 @@ def register():
     expectations = request.form.get("expectations", "").strip()
     consent = 1 if request.form.get("consent") == "on" else 0
 
-        # Validate required fields
+    # Validate required fields
     if not all([first_name, last_name, email, phone, age, language]):
         return registration_error(
             "Please complete all required fields."
@@ -647,7 +668,7 @@ def register():
         connection.close()
 
     # Confirm successful registration
-        # Redirect after successful registration
+    # Redirect after successful registration
     return redirect(url_for("registration_success"), code=303)
 
 # Registration confirmation page
