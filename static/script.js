@@ -29,6 +29,23 @@ const nextMonth = document.querySelector("#next-month");
 
 // Get the current month and year
 let currentDate = new Date();
+// Display the month in the selected website language
+function updateCalendarMonth() {
+
+    const language = document.documentElement.lang;
+
+    const locale = language === "es" ? "es-US" : "en-US";
+
+    const monthName = currentDate.toLocaleDateString(locale, {
+        month: "long",
+        year: "numeric"
+    });
+
+    // Capitalize the first letter for visual consistency
+    calendarMonth.textContent =
+        monthName.charAt(0).toUpperCase() + monthName.slice(1);
+
+}
 
 // Find all scheduled events for a specific date
 function getEventsForDate(date) {
@@ -80,10 +97,8 @@ function renderCalendar() {
     const month = currentDate.getMonth();
 
     // Display the month and year
-    calendarMonth.textContent = currentDate.toLocaleDateString(
-        "en-US",
-        { month: "long", year: "numeric" }
-    );
+// Display the translated month and year
+updateCalendarMonth();
 
     // Find the first weekday of the month
     const firstDay = new Date(year, month, 1).getDay();
@@ -167,16 +182,20 @@ function showEvent(year, month, day) {
     const eventInfo = document.querySelector("#calendar-event-info");
     const selectedDate = new Date(year, month, day);
 
-    // Format the selected date
-    const formattedDate = selectedDate.toLocaleDateString(
-        "en-US",
-        {
-            weekday: "long",
-            month: "long",
-            day: "numeric",
-            year: "numeric"
-        }
-    );
+// Get the currently selected website language
+const language = document.documentElement.lang;
+const locale = language === "es" ? "es-US" : "en-US";
+
+// Format the selected date in the correct language
+const formattedDate = selectedDate.toLocaleDateString(
+    locale,
+    {
+        weekday: "long",
+        month: "long",
+        day: "numeric",
+        year: "numeric"
+    }
+);
 
     // Retrieve events from events.js
     const scheduledEvents = getEventsForDate(selectedDate);
@@ -187,8 +206,8 @@ function showEvent(year, month, day) {
     // Display a message if there are no events
     if (scheduledEvents.length === 0) {
         eventInfo.innerHTML += `
-            <h4>No scheduled events</h4>
-            <p>Check another date for upcoming activities.</p>
+            <h4>${translations[language].noEvents}</h4>
+<p>${translations[language].checkAnotherDate}</p>
         `;
         return;
     }

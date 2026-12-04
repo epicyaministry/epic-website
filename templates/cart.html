@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shopping Bag | EPIC Shop</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <!-- Shopping bag header -->
+    <header class="shop-header">
+
+        <a href="{{ url_for('home') }}">
+            <img src="{{ url_for('static', filename='assets/images/epic-logo-transparent.png') }}"
+                 alt="EPIC Logo"
+                 class="shop-logo">
+        </a>
+
+        <!-- Language selector -->
+        <div class="language-switcher">
+
+            <i data-lucide="globe"></i>
+
+            <button type="button"
+                    class="language-btn active"
+                    data-lang="en"
+                    aria-pressed="true">
+                EN
+            </button>
+
+            <button type="button"
+                    class="language-btn"
+                    data-lang="es"
+                    aria-pressed="false">
+                ES
+            </button>
+
+        </div>
+
+        <!-- Return to merchandise catalog -->
+        <a href="{{ url_for('shop') }}" class="shop-back">
+
+            <i data-lucide="arrow-left"></i>
+
+            <span data-i18n="continueShopping">
+                Continue Shopping
+            </span>
+
+        </a>
+
+        <!-- Shopping bag counter -->
+        <a href="{{ url_for('cart') }}"
+           class="cart-link"
+           aria-label="View shopping bag"
+           data-i18n-aria="viewBag">
+
+            <i data-lucide="shopping-bag"></i>
+
+            <span class="cart-count">0</span>
+
+        </a>
+
+    </header>
+
+    <!-- Main shopping bag section -->
+    <main class="cart-section">
+
+        <div class="section-heading">
+
+            <p class="section-label" data-i18n="shopTitle">
+                EPIC Shop
+            </p>
+
+            <h1 data-i18n="shoppingBagTitle">
+                Your Shopping Bag
+            </h1>
+
+            <div class="gold-divider"></div>
+
+            <p data-i18n="shopFooter">
+                Wear your faith. Share His love.
+            </p>
+
+        </div>
+
+        <div class="cart-layout">
+
+            <!-- Selected merchandise -->
+            <div id="cart-items"></div>
+
+            <!-- Order summary -->
+            <aside class="cart-summary">
+
+                <h2 data-i18n="orderSummary">
+                    Order Summary
+                </h2>
+
+                <div class="summary-row">
+
+                    <span data-i18n="subtotal">
+                        Subtotal
+                    </span>
+
+                    <span id="cart-subtotal">$0.00</span>
+
+                </div>
+
+                <hr>
+
+                <div class="summary-row">
+
+                    <strong data-i18n="estimatedTotal">
+                        Estimated Total
+                    </strong>
+
+                    <strong id="cart-total">$0.00</strong>
+
+                </div>
+
+                <!-- Checkout remains disabled during preview -->
+                <button type="button"
+                        class="add-to-bag"
+                        data-i18n="proceedCheckout"
+                        disabled>
+                    Proceed to Checkout
+                </button>
+
+                <p class="checkout-note"
+                   data-i18n="checkoutNote">
+                    Checkout coming soon.
+                </p>
+
+            </aside>
+
+        </div>
+
+    </main>
+
+    <!-- Shop footer -->
+    <footer class="shop-footer">
+
+        <p data-i18n="shopFooter">
+            Wear your faith. Share His love.
+        </p>
+
+        <p data-i18n="footerMotto">
+            Everything’s Possible In Christ.
+        </p>
+
+    </footer>
+
+    <!-- Lucide icons -->
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+    <!-- Website translations -->
+    <script src="{{ url_for('static', filename='translations.js') }}"></script>
+
+    <!-- Merchandise data -->
+    <script src="{{ url_for('static', filename='products.js') }}"></script>
+
+    <!-- Shared shopping cart functionality -->
+    <script src="{{ url_for('static', filename='cart.js') }}"></script>
+
+    <!-- Shopping bag functionality -->
+    <script src="{{ url_for('static', filename='cart-page.js') }}"></script>
+
+    <script>
+        lucide.createIcons();
+    </script>
+
+</body>
+
+</html>

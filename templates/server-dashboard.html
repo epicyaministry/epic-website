@@ -1,0 +1,153 @@
+{% extends "portal-base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+
+    <!-- Personalized welcome -->
+    <section class="dashboard-welcome">
+
+        <p class="portal-label">Called to Serve</p>
+
+        <h1>Welcome back, {{ current_user.first_name }}!</h1>
+
+        <p>Many gifts. One mission. United in Christ.</p>
+
+    </section>
+
+    <!-- Dashboard statistics -->
+    <section class="dashboard-stats">
+
+        <article class="stat-card">
+    <i data-lucide="users"></i>
+    <h2>{{ active_servers }}</h2>
+    <p>Active Servers</p>
+</article>
+
+        <article class="stat-card">
+    <i data-lucide="network"></i>
+    <h2>{{ total_committees }}</h2>
+    <p>Committees</p>
+</article>
+
+        <article class="stat-card">
+            <i data-lucide="list-checks"></i>
+            <h2>—</h2>
+            <p>Pending Tasks</p>
+        </article>
+
+        <article class="stat-card">
+            <i data-lucide="calendar-days"></i>
+            <h2>—</h2>
+            <p>Upcoming Events</p>
+        </article>
+
+    </section>
+
+    <!-- Administrator committee overview -->
+{% if current_user.role == 'administrator' %}
+
+<section class="dashboard-panel">
+
+    <div class="panel-heading">
+        <h2>Committee Overview</h2>
+        <p>Explore the teams serving our ministry.</p>
+    </div>
+
+    <div class="committee-overview-grid">
+
+        {% for committee in all_committees %}
+
+        <article class="committee-overview-card">
+
+            <div class="committee-icon">
+                <i data-lucide="users"></i>
+            </div>
+
+            <div class="committee-details">
+
+                <h3>{{ committee.name }}</h3>
+
+                <p>{{ committee.server_count }} active servers</p>
+
+            </div>
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endif %}
+
+
+<!-- Personalized committee assignments -->
+<section class="dashboard-panel">
+
+    <div class="panel-heading">
+        <h2>My Committees</h2>
+        <p>Your teams and responsibilities within EPIC.</p>
+    </div>
+
+    {% if my_committees %}
+
+    <div class="committee-overview-grid">
+
+        {% for committee in my_committees %}
+
+        <article class="committee-overview-card">
+
+            <div class="committee-icon">
+                <i data-lucide="heart-handshake"></i>
+            </div>
+
+            <div class="committee-details">
+
+                <h3>{{ committee.name }}</h3>
+
+                <span class="committee-position">
+                    {{ committee.position | capitalize }}
+                </span>
+
+            </div>
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="dashboard-empty">
+
+        <i data-lucide="users"></i>
+
+        <h3>No committee assignments yet</h3>
+
+        <p>Your assigned committees will appear here.</p>
+
+    </div>
+
+    {% endif %}
+
+</section>
+
+    <!-- Spiritual encouragement -->
+    <section class="dashboard-scripture">
+
+        <i data-lucide="book-open"></i>
+
+        <blockquote>
+            “Serve one another through love.”
+        </blockquote>
+
+        <p>Galatians 5:13</p>
+
+    </section>
+
+{% endblock %}

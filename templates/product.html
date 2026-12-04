@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Product Details | EPIC Shop</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Shop navigation -->
+    <header class="shop-header">
+
+        <a href="{{ url_for('home') }}">
+            <img src="{{ url_for('static', filename='assets/images/epic-logo-transparent.png') }}"
+                 alt="EPIC Logo"
+                 class="shop-logo">
+        </a>
+
+        <!-- Language selector -->
+        <div class="language-switcher">
+
+            <i data-lucide="globe"></i>
+
+            <button type="button"
+                    class="language-btn active"
+                    data-lang="en"
+                    aria-pressed="true">
+                EN
+            </button>
+
+            <button type="button"
+                    class="language-btn"
+                    data-lang="es"
+                    aria-pressed="false">
+                ES
+            </button>
+
+        </div>
+
+        <!-- Return to shop -->
+        <a href="{{ url_for('shop') }}" class="shop-back">
+
+            <i data-lucide="arrow-left"></i>
+
+            <span data-i18n="backShop">
+                Back to Shop
+            </span>
+
+        </a>
+
+        <!-- Shopping bag with live item counter -->
+        <a href="{{ url_for('cart') }}"
+           class="cart-link"
+           aria-label="View shopping bag"
+           data-i18n-aria="viewBag">
+
+            <i data-lucide="shopping-bag"></i>
+
+            <span class="cart-count">0</span>
+
+        </a>
+
+    </header>
+
+    <!-- Individual product -->
+    <main class="product-detail"
+          id="product-detail"
+          data-product-id="{{ product_id }}">
+
+        <!-- Product photographs -->
+        <div class="product-gallery">
+
+            <div id="main-product-image"
+                 class="main-product-image">
+            </div>
+
+            <div id="product-thumbnails"
+                 class="product-thumbnails">
+            </div>
+
+        </div>
+
+        <!-- Product information -->
+        <div class="product-details">
+
+            <p id="detail-category" class="section-label"></p>
+
+            <h1 id="detail-name"></h1>
+
+            <p id="detail-price" class="detail-price"></p>
+
+            <p id="detail-description"></p>
+
+            <!-- Color selection -->
+            <div id="color-section" class="product-option">
+
+                <h4 data-i18n="productColor">Color</h4>
+
+                <div id="color-options"></div>
+
+            </div>
+
+            <!-- Size selection -->
+            <div id="size-section" class="product-option">
+
+                <h4 data-i18n="productSize">Size</h4>
+
+                <div id="size-options"></div>
+
+            </div>
+
+            <!-- Quantity selection -->
+            <div class="product-option">
+
+                <h4 data-i18n="productQuantity">
+                    Quantity
+                </h4>
+
+                <div class="quantity-selector">
+
+                    <button type="button"
+                            id="decrease-quantity"
+                            aria-label="Decrease quantity"
+                            data-i18n-aria="decreaseQuantity">
+                        −
+                    </button>
+
+                    <span id="product-quantity">1</span>
+
+                    <button type="button"
+                            id="increase-quantity"
+                            aria-label="Increase quantity"
+                            data-i18n-aria="increaseQuantity">
+                        +
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- Add merchandise to shopping bag -->
+            <button type="button"
+                    id="add-to-bag"
+                    class="add-to-bag">
+
+                <i data-lucide="shopping-bag"></i>
+
+                <span data-i18n="addToBag">
+                    Add to Bag
+                </span>
+
+            </button>
+
+            <!-- Product availability message -->
+            <p id="product-availability"></p>
+
+        </div>
+
+    </main>
+
+    <!-- Shop footer -->
+    <footer class="shop-footer">
+
+        <p data-i18n="shopFooter">
+            Wear your faith. Share His love.
+        </p>
+
+        <p data-i18n="footerMotto">
+            Everything’s Possible In Christ.
+        </p>
+
+    </footer>
+
+    <!-- Lucide icons -->
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+    <!-- Website translations -->
+    <script src="{{ url_for('static', filename='translations.js') }}"></script>
+
+    <!-- Merchandise data -->
+    <script src="{{ url_for('static', filename='products.js') }}"></script>
+
+    <!-- Shopping cart functionality -->
+    <script src="{{ url_for('static', filename='cart.js') }}"></script>
+
+    <!-- Individual product functionality -->
+    <script src="{{ url_for('static', filename='product-detail.js') }}"></script>
+
+</body>
+
+</html>

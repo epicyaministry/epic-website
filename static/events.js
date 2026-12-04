@@ -10,7 +10,7 @@ const events = [
         time: "7:00 PM Mass, Meeting to Follow",
         location: "St. Anthony of Padua, Passaic",
         image: "/static/assets/images/thursday-gathering.png",
-        description: "Join us for as we attend Mass and gather as a family to eat together6.",
+        description: "Join us for as we attend Mass and gather as a family to eat together.",
         link: "https://www.instagram.com/epicyoungadultgroup/"
     },
     {

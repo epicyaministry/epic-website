@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,7 +13,7 @@
 
 <body>
 
-    <!-- Registration confirmation -->
+    <!-- Bilingual registration confirmation -->
     <main class="success-section">
 
         <div class="success-card">
@@ -25,27 +26,39 @@
                 <i data-lucide="check-circle"></i>
             </div>
 
-            <p class="section-label">Your Journey Starts Here</p>
+            <p class="section-label" data-i18n="registrationLabel">
+                Your Journey Starts Here
+            </p>
 
-            <h1>Welcome to the EPIC Family!</h1>
+            <h1 data-i18n="successTitle">
+                Welcome to the EPIC Family!
+            </h1>
 
             <div class="gold-divider"></div>
 
-            <p>
+            <p data-i18n="successMessage">
                 Thank you for registering with EPIC Young Adults Ministry.
                 We are excited to accompany you on your journey of faith.
             </p>
 
-            <p>
+            <p data-i18n="successStatus">
                 Your registration has been received and is pending review.
             </p>
 
+            <!-- Scripture quote -->
             <blockquote>
-                "With God all things are possible."
-                <span>Matthew 19:26</span>
+                <span data-i18n="successQuote">
+                    With God all things are possible.
+                </span>
+
+                <span data-i18n="successVerse">
+                    Matthew 19:26
+                </span>
             </blockquote>
 
-            <a href="{{ url_for('home') }}" class="btn-primary">
+            <a href="{{ url_for('home') }}"
+               class="btn-primary"
+               data-i18n="returnHomepage">
                 Return to Homepage
             </a>
 
@@ -56,6 +69,10 @@
     <!-- Lucide icons -->
     <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 
+    <!-- Website translations -->
+    <script src="{{ url_for('static', filename='translations.js') }}"></script>
+
+    <!-- Activate icons -->
     <script>
         lucide.createIcons();
     </script>

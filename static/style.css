@@ -1,4 +1,13 @@
-/* EPIC brand colors */
+/* Libre Baskerville typography */
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap');
+
+/* EPIC Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Lato:wght@400;700&display=swap');
+
+/* Navigation menu typography */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
+
+/* EPIC brand colors and typography */
 :root {
     --gold: #A87519;
     --light-gold: #D4B477;
@@ -6,13 +15,17 @@
     --charcoal: #1C1C1C;
     --white: #FFFFFF;
     --gray: #666666;
-}
+
+    /* Brand typography */
+--font-heading: 'Libre Baskerville', Georgia, serif;
+    --font-body: 'Lato', Arial, sans-serif;
+} 
 
 /* 1. General styling */
 body {
     /* This is the margin from the edge of the web page */
     margin: 0;
-    font-family: Arial, sans-serif;
+    font-family: var(--font-body);
     background-color: var(--ivory);
     color: var(--charcoal);
 }
@@ -62,7 +75,7 @@ main {
     height: auto;
 }
 .brand span {
-    font-family: Georgia, sans-serif;
+    font-family: var(--font-heading);
     font-size: 28px;
     font-weight: bold;
     letter-spacing: 3px;
@@ -104,7 +117,7 @@ main {
     font-size: 13px;
 }
 .hero h1 {
-    font-family: Georgia, serif;
+    font-family: var(--font-heading);
     font-size: clamp(36px, 5vw, 72px);
     max-width: 650px;
     font-weight: normal;
@@ -241,7 +254,7 @@ main {
 
 /* About heading */
 .about h2 {
-    font-family: Georgia, serif;
+    font-family: var(--font-heading);
     font-size: clamp(30px, 4vw, 48px);
     font-weight: normal;
 }
@@ -264,7 +277,7 @@ main {
 }
 
 .about h3 {
-    font-family: Georgia, serif;
+    font-family: var(--font-heading);
     font-size: 30px;
     font-weight: normal;
     margin-top: 60px;
@@ -287,7 +300,7 @@ main {
 }
 
 .pillar h4 {
-    font-family: Georgia, serif;
+    font-family: var(--font-heading);
     color: var(--gold);
     font-size: 25px;
     margin: 15px 0;
@@ -354,7 +367,7 @@ main {
 }
 
 .events h2 {
-    font-family: Georgia, serif;
+    font-family: var(--font-heading);
     font-size: clamp(30px, 4vw, 48px);
     font-weight: normal;
 }
@@ -410,7 +423,7 @@ main {
 }
 
 .event-content h3 {
-    font-family: Georgia, serif;
+    font-family: var(--font-heading);
     font-size: 26px;
     font-weight: normal;
 }
@@ -506,7 +519,7 @@ main {
 }
 
 .calendar-header h3 {
-    font-family: Georgia, serif;
+    font-family: var(--font-heading);
     font-size: 26px;
     font-weight: normal;
 }
@@ -618,7 +631,7 @@ main {
 }
 
 .calendar-event-info h4 {
-    font-family: Georgia, serif;
+    font-family: var(--font-heading);
     font-size: 24px;
     font-weight: normal;
     margin: 10px 0;
@@ -642,7 +655,7 @@ main {
 }
 
 .ministries-section h2 {
-    font-family: Georgia, serif;
+    font-family: var(--font-heading);
     font-size: 42px;
     color: var(--charcoal);
 }
@@ -662,7 +675,7 @@ main {
 /* Leadership and committee headings */
 .leadership-section > h3,
 .committees-section > h3 {
-    font-family: Georgia, serif;
+    font-family: var(--font-heading);
     font-size: 30px;
     margin-bottom: 35px;
 }
@@ -766,7 +779,7 @@ main {
 }
 
 .committee-heading h3 {
-    font-family: Georgia, serif;
+    font-family: var(--font-heading);
     font-size: 28px;
     margin: 15px 0;
 }
@@ -818,7 +831,7 @@ main {
 .ministries-quote {
     margin-top: 60px;
     color: var(--gold);
-    font-family: Georgia, serif;
+    font-family: var(--font-heading);
     font-style: italic;
     font-size: 22px;
 }
@@ -944,7 +957,7 @@ main {
 
 /* Section introduction */
 .contact-section h2 {
-    font-family: Georgia, serif;
+    font-family: var(--font-heading);
     font-size: 42px;
     color: var(--charcoal);
 }
@@ -980,7 +993,7 @@ main {
 }
 
 .contact-card h3 {
-    font-family: Georgia, serif;
+    font-family: var(--font-heading);
     font-size: 26px;
     margin: 18px 0;
 }
@@ -1015,7 +1028,7 @@ main {
 }
 
 .contact-cta h3 {
-    font-family: Georgia, serif;
+    font-family: var(--font-heading);
     font-size: 32px;
     color: var(--light-gold);
     margin: 0 0 20px;
@@ -1072,7 +1085,7 @@ main {
 
 /* Footer headings */
 .site-footer h3 {
-    font-family: Georgia, serif;
+    font-family: var(--font-heading);
     color: var(--light-gold);
     font-size: 22px;
 }
@@ -1098,7 +1111,7 @@ main {
 
 .footer-brand .footer-motto {
     color: var(--light-gold);
-    font-family: Georgia, serif;
+    font-family: var(--font-heading);
     font-style: italic;
     font-size: 17px;
 }
@@ -1156,7 +1169,7 @@ main {
 
 .footer-bottom .footer-dedication {
     color: var(--light-gold);
-    font-family: Georgia, serif;
+    font-family: var(--font-heading);
     font-style: italic;
 }
 
@@ -1215,7 +1228,7 @@ main {
 }
 
 .registration-section h1 {
-    font-family: Georgia, serif;
+    font-family: var(--font-heading);
     font-size: 42px;
     color: var(--charcoal);
 }
@@ -1232,7 +1245,7 @@ main {
 }
 
 .registration-form h2 {
-    font-family: Georgia, serif;
+    font-family: var(--font-heading);
     color: var(--charcoal);
     font-size: 28px;
     margin-top: 0;
@@ -1449,7 +1462,7 @@ main {
 }
 
 .success-card h1 {
-    font-family: Georgia, serif;
+    font-family: var(--font-heading);
     color: var(--charcoal);
     font-size: 36px;
 }
@@ -1461,7 +1474,7 @@ main {
 
 .success-card blockquote {
     color: var(--gold);
-    font-family: Georgia, serif;
+    font-family: var(--font-heading);
     font-style: italic;
     font-size: 21px;
     margin: 30px 0;
@@ -1594,7 +1607,7 @@ main {
 }
 
 #gospel-verse {
-    font-family: Georgia, serif;
+    font-family: var(--font-heading);
     font-size: 25px;
     font-style: italic;
     line-height: 1.5;
@@ -1610,7 +1623,7 @@ main {
 }
 
 .gospel-card h3 {
-    font-family: Georgia, serif;
+    font-family: var(--font-heading);
 }
 
 #gospel-reflection {
@@ -1636,7 +1649,7 @@ main {
 }
 
 .gospel-meditation p {
-    font-family: Georgia, serif;
+    font-family: var(--font-heading);
     font-style: italic;
     line-height: 1.7;
 }
@@ -1668,7 +1681,7 @@ main {
 
 .gospel-footer {
     text-align: center;
-    font-family: Georgia, serif;
+    font-family: var(--font-heading);
     font-style: italic;
     color: var(--gold);
     margin-top: 30px;
@@ -1698,7 +1711,7 @@ main {
 }
 
 .gospel-section .section-heading h2 {
-    font-family: Georgia, serif;
+    font-family: var(--font-heading);
     font-size: 42px;
     color: var(--charcoal);
     margin: 15px 0;
@@ -1782,7 +1795,7 @@ main {
 }
 
 .shop-hero h1 {
-    font-family: Georgia, serif;
+    font-family: var(--font-heading);
     font-size: 56px;
     color: var(--charcoal);
     margin: 15px 0;
@@ -1809,7 +1822,7 @@ main {
 }
 
 .shop-catalog h2 {
-    font-family: Georgia, serif;
+    font-family: var(--font-heading);
     font-size: 36px;
 }
 
@@ -2068,4 +2081,738 @@ main {
     text-align: center;
     color: var(--gray);
     padding: 35px;
+}
+
+/* ========================================
+   INDIVIDUAL PRODUCT PAGE
+======================================== */
+
+/* Main product layout */
+
+.product-detail {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+/* Product photographs */
+
+.main-product-image {
+    aspect-ratio: 1 / 1;
+    background: #F2EDE4;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: var(--gold);
+    gap: 10px;
+}
+
+.main-product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.main-product-image svg {
+    width: 60px;
+    height: 60px;
+}
+
+.product-thumbnails {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.product-thumbnails img {
+    width: 75px;
+    height: 75px;
+    object-fit: cover;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Product information */
+
+.product-details h1 {
+    font-family: var(--font-heading);
+    font-size: 30px;
+    margin: 10px 0;
+}
+
+.detail-price {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--gold);
+}
+
+#detail-description {
+    color: var(--gray);
+    line-height: 1.7;
+    margin: 15px 0;
+}
+
+/* Size and color options */
+
+.product-option {
+    margin: 20px 0;
+}
+
+.product-option h4 {
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+#size-options,
+#color-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.option-button {
+    padding: 9px 15px;
+    background: var(--white);
+    border: 1px solid #D8D8D8;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.option-button:hover,
+.option-button.active {
+    background: var(--gold);
+    color: var(--white);
+    border-color: var(--gold);
+}
+
+/* Quantity selector */
+
+.quantity-selector {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    border: 1px solid #D8D8D8;
+    border-radius: 4px;
+}
+
+.quantity-selector button {
+    border: none;
+    background: transparent;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+/* Add to Bag button */
+
+.add-to-bag {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    background: var(--gold);
+    color: var(--white);
+    border: none;
+    border-radius: 5px;
+    padding: 14px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.add-to-bag:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+#product-availability {
+    font-size: 13px;
+    color: var(--gray);
+    margin-top: 12px;
+}
+
+/* Mobile product layout */
+
+@media (max-width: 768px) {
+
+    .product-detail {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        margin: 25px auto;
+    }
+
+    .product-details h1 {
+        font-size: 26px;
+    }
+}
+
+/* =================================
+   SHOPPING BAG ICON
+================================= */
+
+.cart-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    text-decoration: none;
+    padding: 8px;
+}
+
+.cart-link svg {
+    width: 25px;
+    height: 25px;
+}
+
+.cart-count {
+    position: absolute;
+    top: -3px;
+    right: -5px;
+    background: var(--gold);
+    color: var(--white);
+    border-radius: 50%;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: bold;
+    box-sizing: border-box;
+}
+
+.cart-link:hover {
+    color: var(--light-gold);
+}
+
+/* =================================
+   SHOPPING BAG PAGE
+================================= */
+
+.cart-section {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 20px;
+    min-height: 60vh;
+}
+
+.cart-section .section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.cart-section h1 {
+    font-family: var(--font-heading);
+    font-size: 36px;
+}
+
+.cart-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+.cart-summary {
+    background: var(--white);
+    border: 1px solid #E5DCCB;
+    border-radius: 8px;
+    padding: 25px;
+}
+
+.cart-summary h2 {
+    font-family: var(--font-heading);
+    font-size: 23px;
+    margin-bottom: 25px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.cart-summary hr {
+    border: none;
+    border-top: 1px solid #E5DCCB;
+}
+
+#cart-total {
+    color: var(--gold);
+    font-size: 22px;
+}
+
+.checkout-note {
+    text-align: center;
+    font-size: 12px;
+    color: var(--gray);
+    margin-top: 12px;
+}
+
+/* Mobile shopping bag layout */
+@media (max-width: 768px) {
+
+    .cart-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .cart-section h1 {
+        font-size: 28px;
+    }
+
+}
+
+/* =================================
+   SHOPPING BAG PRODUCT CARDS
+================================= */
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: var(--white);
+    border: 1px solid #E5DCCB;
+    border-radius: 8px;
+    padding: 18px;
+    margin-bottom: 15px;
+}
+
+.cart-item-image {
+    width: 100px;
+    height: 100px;
+    flex-shrink: 0;
+    background: #F2EDE4;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cart-item-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.cart-item-image svg {
+    width: 35px;
+    height: 35px;
+    color: var(--gold);
+}
+
+.cart-item-details {
+    flex: 1;
+}
+
+.cart-item-details h3 {
+    font-family: var(--font-heading);
+    font-size: 19px;
+    margin: 0 0 8px;
+}
+
+.cart-item-details p {
+    font-size: 13px;
+    color: var(--gray);
+    margin: 5px 0;
+}
+
+.cart-item-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 12px;
+}
+
+.cart-item-price {
+    color: var(--gold);
+    font-size: 18px;
+    white-space: nowrap;
+}
+
+.remove-item {
+    background: none;
+    border: none;
+    color: var(--gray);
+    cursor: pointer;
+}
+
+.remove-item:hover {
+    color: #B22222;
+}
+
+.remove-item svg {
+    width: 19px;
+    height: 19px;
+}
+
+/* Empty shopping bag */
+
+.empty-cart {
+    text-align: center;
+    background: var(--white);
+    padding: 40px 20px;
+    border-radius: 8px;
+    border: 1px solid #E5DCCB;
+}
+
+.empty-cart svg {
+    width: 45px;
+    height: 45px;
+    color: var(--gold);
+}
+
+.empty-cart p {
+    color: var(--gray);
+    margin-bottom: 25px;
+}
+
+/* Mobile product cards */
+
+@media (max-width: 480px) {
+
+    .cart-item {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .cart-item-image {
+        width: 75px;
+        height: 75px;
+    }
+
+    .cart-item-details h3 {
+        font-size: 16px;
+    }
+
+    .cart-item-price {
+        margin-left: auto;
+    }
+
+}
+
+/* =================================
+   PRODUCT COLOR SWATCHES
+================================= */
+
+#color-options .option-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.color-swatch {
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 1px solid #CCCCCC;
+    flex-shrink: 0;
+}
+
+#color-options .option-button.active {
+    background: var(--ivory);
+    color: var(--charcoal);
+    border: 2px solid var(--gold);
+}
+
+/* Product preview notice */
+
+#product-availability {
+    text-align: center;
+    font-size: 12px;
+    color: var(--gray);
+    margin-top: 12px;
+    line-height: 1.5;
+}
+
+/* Full-size product catalog images */
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    padding: 0;
+    display: block;
+}
+
+/* Improved product catalog buttons */
+
+.product-button {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    text-align: center;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 12px;
+    transition: 0.3s;
+}
+
+.product-button:hover {
+    background: var(--gold);
+    color: var(--white);
+}
+
+/* ========================================
+   EPIC TYPOGRAPHY REFINEMENTS
+======================================== */
+
+/* Main navigation */
+nav ul a {
+    font-family: var(--font-heading);
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* Global headings */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+}
+
+/* Buttons and form controls */
+button,
+input,
+select,
+textarea {
+    font-family: var(--font-body);
+}
+
+/* Merchandise product names */
+.product-info h3 {
+    font-family: var(--font-heading);
+    font-size: 23px;
+    font-weight: 600;
+}
+
+/* Scripture quotations */
+blockquote {
+    font-family: var(--font-heading);
+    font-style: italic;
+}
+
+/* Leadership member names */
+.team-member h4 {
+    font-family: var(--font-body);
+    font-weight: 700;
+}
+
+/* Section labels */
+.section-label {
+    font-family: var(--font-body);
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+/* ========================================
+   UNIFIED HOMEPAGE SECTION HEADINGS
+======================================== */
+
+/* Consistent heading layout */
+:is(.about, .events, .gospel-section,
+    .ministries-section, .contact-section) .section-heading {
+    text-align: center;
+    max-width: 850px;
+    margin: 0 auto 40px;
+}
+
+/* Gold section icons */
+.section-heading .section-icon,
+.section-heading .gospel-icon {
+    display: block;
+    width: 45px;
+    height: 45px;
+    color: var(--gold);
+    margin: 0 auto 20px;
+}
+
+/* Uppercase gold subtitle */
+:is(.about, .events, .gospel-section,
+    .ministries-section, .contact-section) .section-heading .section-label {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 0 0 15px;
+}
+
+/* Main section title */
+:is(.about, .events, .gospel-section,
+    .ministries-section, .contact-section) .section-heading h2 {
+    font-family: var(--font-heading);
+    font-size: 42px;
+    font-weight: 600;
+    color: var(--charcoal);
+    margin: 15px 0;
+}
+
+/* Decorative gold divider */
+:is(.about, .events, .gospel-section,
+    .ministries-section, .contact-section) .section-heading .gold-divider {
+    width: 60px;
+    height: 2px;
+    background-color: var(--gold);
+    margin: 20px auto;
+}
+
+/* Section description */
+:is(.about, .events, .gospel-section,
+    .ministries-section, .contact-section) .section-heading p:not(.section-label) {
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--gray);
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+/* Responsive section headings */
+@media (max-width: 600px) {
+
+    :is(.about, .events, .gospel-section,
+        .ministries-section, .contact-section) .section-heading h2 {
+        font-size: 32px;
+    }
+
+}
+
+/* Alternating homepage section backgrounds */
+
+.about,
+.gospel-section,
+.contact-section {
+    background-color: var(--ivory);
+}
+
+.events,
+.ministries-section {
+    background-color: #F2EDE4;
+}
+
+/* Fix calendar weekday alignment */
+
+.calendar-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 5px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.calendar-weekdays span {
+    display: block;
+    text-align: center;
+    width: 100%;
+}
+
+/* Improve Gospel readability */
+.gospel-card h3 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+}
+
+#gospel-verse {
+    font-family: var(--font-heading);
+    font-size: 24px;
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.8;
+}
+
+#gospel-question {
+    font-family: var(--font-heading);
+    font-size: 17px;
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.8;
+}
+
+/* Gospel typography on mobile devices */
+@media (max-width: 600px) {
+    #gospel-verse {
+        font-size: 19px;
+    }
+
+    #gospel-question {
+        font-size: 16px;
+    }
+}
+
+/* ========================================
+   NAVIGATION UTILITIES AND SERVERS PORTAL
+======================================== */
+
+/* Keep language selector and portal together */
+.nav-utilities {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Match the language selector design */
+nav a.portal-nav-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: 1px solid var(--light-gold);
+    border-radius: 5px;
+    padding: 12px 15px;
+    background: transparent;
+    color: var(--white);
+    font-size: 13px;
+    font-weight: bold;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+/* Portal icon */
+nav a.portal-nav-button svg {
+    width: 18px;
+    height: 18px;
+    color: var(--light-gold);
+}
+
+/* Portal hover effect */
+nav a.portal-nav-button:hover {
+    background-color: var(--light-gold);
+    color: var(--charcoal);
+}
+
+nav a.portal-nav-button:hover svg {
+    color: var(--charcoal);
+}
+
+/* Mobile navigation utilities */
+@media (max-width: 768px) {
+    .nav-utilities {
+        width: 100%;
+        justify-content: flex-end;
+        margin-top: 15px;
+    }
+}
+
+/* Refined navigation typography */
+nav ul a,
+nav .language-btn,
+nav a.portal-nav-button {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
 }

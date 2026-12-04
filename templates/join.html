@@ -7,9 +7,9 @@
 
     <title>Join Our Community | EPIC Young Adults</title>
 
-    <!-- Connect to our existing stylesheet -->
+    <!-- Website stylesheet -->
     <link rel="stylesheet"
-      href="{{ url_for('static', filename='style.css') }}">
+          href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
@@ -19,10 +19,28 @@
 
         <a href="index.html">
             <img src="{{ url_for('static', filename='assets/images/epic-logo-transparent.png') }}"
-     alt="EPIC Young Adult Ministry Logo">
+                 alt="EPIC Young Adult Ministry Logo">
         </a>
 
-        <a href="index.html" class="back-home">
+        <!-- Language selector -->
+        <div class="language-switcher">
+
+            <i data-lucide="globe"></i>
+
+            <button type="button" class="language-btn active"
+                    data-lang="en" aria-pressed="true">
+                EN
+            </button>
+
+            <button type="button" class="language-btn"
+                    data-lang="es" aria-pressed="false">
+                ES
+            </button>
+
+        </div>
+
+        <a href="index.html" class="back-home"
+           data-i18n="backHome">
             Back to Home
         </a>
 
@@ -34,154 +52,254 @@
         <section class="registration-section">
 
             <div class="section-heading">
-                <p class="section-label">Your Journey Starts Here</p>
 
-                <h1>Become Part of EPIC</h1>
+                <p class="section-label" data-i18n="registrationLabel">
+                    Your Journey Starts Here
+                </p>
+
+                <h1 data-i18n="registrationTitle">
+                    Become Part of EPIC
+                </h1>
 
                 <div class="gold-divider"></div>
 
-                <p>Come as you are. Grow in faith.
-                    Find your community.</p>
-                <p>Open to young adults ages 18-35</p>
+                <p data-i18n="registrationDescription">
+                    Come as you are. Grow in faith.
+                    Find your community.
+                </p>
+
+                <p data-i18n="registrationAge">
+                    Open to young adults ages 18–35
+                </p>
+
             </div>
 
-            <!-- Registration form will go here -->
-            <!-- New member registration form -->
-<!-- Send registration information to Flask -->
-<form id="registration-form"
-      class="registration-form"
-      method="POST"
-      action="{{ url_for('register') }}">
+            <!-- Send registration information to Flask -->
+            <form id="registration-form"
+                  class="registration-form"
+                  method="POST"
+                  action="{{ url_for('register') }}">
 
-    <h2>Tell Us About Yourself</h2>
-    <p>We look forward to getting to know you!</p>
-    <p class="required-note">* Required fields</p>
+                <h2 data-i18n="formTitle">
+                    Tell Us About Yourself
+                </h2>
 
-    <!-- Personal information -->
-    <div class="form-grid">
+                <p data-i18n="formDescription">
+                    We look forward to getting to know you!
+                </p>
 
-        <div class="form-group">
-            <label for="first-name">First Name *</label>
-            <input type="text" id="first-name"
-                name="first_name" required>
-        </div>
+                <p class="required-note" data-i18n="requiredFields">
+                    * Required fields
+                </p>
 
-        <div class="form-group">
-            <label for="last-name">Last Name *</label>
-            <input type="text" id="last-name"
-                name="last_name" required>
-        </div>
+                <!-- Personal information -->
+                <div class="form-grid">
 
-        <div class="form-group">
-            <label for="email">Email Address *</label>
-            <input type="email" id="email"
-                name="email" required>
-        </div>
+                    <div class="form-group">
+                        <label for="first-name" data-i18n="firstName">
+                            First Name *
+                        </label>
 
-        <div class="form-group">
-            <label for="phone">Phone Number *</label>
-            <input type="tel" id="phone"
-                name="phone" required>
-        </div>
+                        <input type="text" id="first-name"
+                               name="first_name" required>
+                    </div>
 
-        <div class="form-group">
-            <label for="age">Age *</label>
-            <input type="number" id="age"
-                name="age" min="18" max="35" required
-                placeholder="18-35 years old" required>
-        </div>
+                    <div class="form-group">
+                        <label for="last-name" data-i18n="lastName">
+                            Last Name *
+                        </label>
 
-        <div class="form-group">
-            <label for="city">City of Residence</label>
-            <input type="text" id="city" name="city">
-        </div>
+                        <input type="text" id="last-name"
+                               name="last_name" required>
+                    </div>
 
-    </div>
+                    <div class="form-group">
+                        <label for="email" data-i18n="emailAddress">
+                            Email Address *
+                        </label>
 
-    <!-- Preferred language -->
-    <fieldset class="form-group">
-        <legend>Preferred Language *</legend>
+                        <input type="email" id="email"
+                               name="email" required>
+                    </div>
 
-        <div class="radio-options">
+                    <div class="form-group">
+                        <label for="phone" data-i18n="phoneNumber">
+                            Phone Number *
+                        </label>
 
-            <label>
-                <input type="radio" name="language"
-                    value="english" required>
-                English
-            </label>
+                        <input type="tel" id="phone"
+                               name="phone" required>
+                    </div>
 
-            <label>
-                <input type="radio" name="language"
-                    value="spanish">
-                Spanish
-            </label>
+                    <div class="form-group">
+                        <label for="age" data-i18n="age">
+                            Age *
+                        </label>
 
-            <label>
-                <input type="radio" name="language"
-                    value="both">
-                Both
-            </label>
+                        <input type="number" id="age"
+                               name="age" min="18" max="35"
+                               placeholder="18–35 years old"
+                               data-i18n-placeholder="agePlaceholder"
+                               required>
+                    </div>
 
-        </div>
-    </fieldset>
+                    <div class="form-group">
+                        <label for="city" data-i18n="city">
+                            City of Residence
+                        </label>
 
-    <!-- Parish information -->
-    <div class="form-group">
-        <label for="parish">Parish you currently attend</label>
-        <input type="text" id="parish" name="parish">
-    </div>
+                        <input type="text" id="city" name="city">
+                    </div>
 
-    <!-- How the visitor discovered EPIC -->
-    <div class="form-group">
-        <label for="referral">How did you hear about EPIC?</label>
+                </div>
 
-        <select id="referral" name="referral">
-            <option value="">Select an option</option>
-            <option value="instagram">Instagram</option>
-            <option value="friend">Friend or Family</option>
-            <option value="church">Church Announcement</option>
-            <option value="event">Catholic Event</option>
-            <option value="website">Website</option>
-            <option value="other">Other</option>
-        </select>
-    </div>
+                <!-- Preferred language -->
+                <fieldset class="form-group">
 
-    <!-- Personal expectations -->
-    <div class="form-group">
-        <label for="expectations">
-            What are you hoping to find at EPIC?
-        </label>
+                    <legend data-i18n="preferredLanguage">
+                        Preferred Language *
+                    </legend>
 
-        <textarea id="expectations" name="expectations"
-            rows="4"></textarea>
-    </div>
+                    <div class="radio-options">
 
-    <!-- Contact consent -->
-    <div class="consent-group">
-        <label>
-            <input type="checkbox" name="consent" required>
-            I agree to be contacted by EPIC Young Adults Ministry.
-        </label>
-    </div>
+                        <label>
+                            <input type="radio" name="language"
+                                   value="english" required>
 
-    <!-- Registration button -->
-    <button type="submit" class="btn-primary">
-        Join the EPIC Family
-    </button>
-    <!--
-<script src="{{ url_for('static', filename='registration.js') }}"></script>
--->
+                            <span data-i18n="languageEnglish">
+                                English
+                            </span>
+                        </label>
 
-    <p class="privacy-note">
-        Registration is not yet open.
-    </p>
+                        <label>
+                            <input type="radio" name="language"
+                                   value="spanish">
 
-</form>
+                            <span data-i18n="languageSpanish">
+                                Spanish
+                            </span>
+                        </label>
+
+                        <label>
+                            <input type="radio" name="language"
+                                   value="both">
+
+                            <span data-i18n="languageBoth">
+                                Both
+                            </span>
+                        </label>
+
+                    </div>
+
+                </fieldset>
+
+                <!-- Parish information -->
+                <div class="form-group">
+
+                    <label for="parish" data-i18n="parish">
+                        Parish you currently attend
+                    </label>
+
+                    <input type="text" id="parish" name="parish">
+
+                </div>
+
+                <!-- How the visitor discovered EPIC -->
+                <div class="form-group">
+
+                    <label for="referral" data-i18n="referral">
+                        How did you hear about EPIC?
+                    </label>
+
+                    <select id="referral" name="referral">
+
+                        <option value="" data-i18n="selectOption">
+                            Select an option
+                        </option>
+
+                        <option value="instagram">Instagram</option>
+
+                        <option value="friend" data-i18n="referralFriend">
+                            Friend or Family
+                        </option>
+
+                        <option value="church" data-i18n="referralChurch">
+                            Church Announcement
+                        </option>
+
+                        <option value="event" data-i18n="referralEvent">
+                            Catholic Event
+                        </option>
+
+                        <option value="website" data-i18n="referralWebsite">
+                            Website
+                        </option>
+
+                        <option value="other" data-i18n="referralOther">
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <!-- Personal expectations -->
+                <div class="form-group">
+
+                    <label for="expectations" data-i18n="expectations">
+                        What are you hoping to find at EPIC?
+                    </label>
+
+                    <textarea id="expectations"
+                              name="expectations"
+                              rows="4"></textarea>
+
+                </div>
+
+                <!-- Contact consent -->
+                <div class="consent-group">
+
+                    <label>
+                        <input type="checkbox" name="consent" required>
+
+                        <span data-i18n="registrationConsent">
+                            I agree to be contacted by EPIC Young Adults Ministry.
+                        </span>
+                    </label>
+
+                </div>
+
+                <!-- Registration button -->
+                <button type="submit"
+                        class="btn-primary"
+                        data-i18n="registrationSubmit">
+                    Join the EPIC Family
+                </button>
+
+                <p class="privacy-note" data-i18n="registrationNote">
+                    Registration is not yet open.
+                </p>
+
+            </form>
+
         </section>
 
     </main>
-<!-- Registration functionality -->
-<script src="{{ url_for('static', filename='registration.js') }}"></script>
+
+    <!-- Lucide icon library -->
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+    <!-- Website translations -->
+    <script src="{{ url_for('static', filename='translations.js') }}"></script>
+
+    <!-- Registration functionality -->
+    <script src="{{ url_for('static', filename='registration.js') }}"></script>
+
+    <!-- Activate icons -->
+    <script>
+        lucide.createIcons();
+    </script>
+
 </body>
 
 </html>

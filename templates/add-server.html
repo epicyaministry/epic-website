@@ -1,0 +1,213 @@
+{% extends "portal-base.html" %}
+
+{% block title %}Add Server{% endblock %}
+
+{% block page_title %}Add Server{% endblock %}
+
+{% block content %}
+
+    <!-- Page heading -->
+    <section class="dashboard-welcome">
+
+        <a href="{{ url_for('manage_servers') }}"
+           class="portal-back-link">
+            <i data-lucide="arrow-left"></i>
+            Back to Manage Servers
+        </a>
+
+        <p class="portal-label">Administration</p>
+
+        <h1>Add New Server</h1>
+
+        <p>Create an account for a member of EPIC's serving team.</p>
+
+    </section>
+
+    <!-- Account creation form -->
+    <form class="server-form"
+          method="POST"
+          action="{{ url_for('add_server') }}">
+
+        <!-- Security token -->
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <!-- Display validation errors -->
+        {% if error %}
+            <div class="login-error" role="alert">
+                <i data-lucide="circle-alert"></i>
+                <span>{{ error }}</span>
+            </div>
+        {% endif %}
+
+        <!-- Personal information -->
+        <section class="server-form-section">
+
+            <h2>
+                <i data-lucide="user"></i>
+                Personal Information
+            </h2>
+
+            <div class="server-form-grid">
+
+                <div class="server-field">
+                    <label for="first_name">First Name *</label>
+
+                    <input type="text"
+                           id="first_name"
+                           name="first_name"
+                           maxlength="60"
+                           value="{{ request.form.get('first_name', '') }}"
+                           required>
+                </div>
+
+                <div class="server-field">
+                    <label for="last_name">Last Name *</label>
+
+                    <input type="text"
+                           id="last_name"
+                           name="last_name"
+                           maxlength="60"
+                           value="{{ request.form.get('last_name', '') }}"
+                           required>
+                </div>
+
+                <div class="server-field full-width">
+                    <label for="email">Email Address *</label>
+
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           maxlength="254"
+                           value="{{ request.form.get('email', '') }}"
+                           required>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Account information -->
+        <section class="server-form-section">
+
+            <h2>
+                <i data-lucide="shield-check"></i>
+                Account Information
+            </h2>
+
+            <div class="server-form-grid">
+
+                <div class="server-field">
+
+                    <label>Username</label>
+
+                    <div class="automatic-field">
+                        Automatically generated
+                    </div>
+
+                    <small>Format: firstname.lastname</small>
+
+                </div>
+
+                <div class="server-field">
+
+                    <label for="role">Account Role *</label>
+
+                    <select id="role" name="role" required>
+
+                        {% for role in [
+                            'server',
+                            'coordinator',
+                            'subcoordinator',
+                            'administrator'
+                        ] %}
+
+                            <option value="{{ role }}"
+                                {% if request.form.get('role', 'server') == role %}
+                                    selected
+                                {% endif %}>
+                                {{ role | capitalize }}
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <div class="server-field full-width">
+
+                    <label>Account Status</label>
+
+                    <div class="automatic-field">
+                        Pending Invitation
+                    </div>
+
+                    <small>
+                        The server cannot sign in until their
+                        account is activated.
+                    </small>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Committee assignments -->
+        <section class="server-form-section">
+
+            <h2>
+                <i data-lucide="network"></i>
+                Committee Assignments
+            </h2>
+
+            <p class="form-description">
+                Select one or more committees, if applicable.
+            </p>
+
+            <div class="committee-selection-grid">
+
+                {% for committee in committees %}
+
+                    <label class="committee-option">
+
+                        <input type="checkbox"
+                               name="committees"
+                               value="{{ committee.id }}"
+                               {% if committee.id|string in request.form.getlist('committees') %}
+                                   checked
+                               {% endif %}>
+
+                        <span>{{ committee.name }}</span>
+
+                    </label>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+        <!-- Form actions -->
+        <div class="server-form-actions">
+
+            <a href="{{ url_for('manage_servers') }}"
+               class="portal-secondary-button">
+                Cancel
+            </a>
+
+            <button type="submit"
+                    class="portal-primary-button">
+
+                <i data-lucide="user-plus"></i>
+                Create Server
+
+            </button>
+
+        </div>
+
+    </form>
+
+{% endblock %}

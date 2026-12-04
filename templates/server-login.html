@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Servers Portal | EPIC</title>
+
+    <!-- Portal stylesheet -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='portal.css') }}">
+</head>
+
+<body>
+
+    <!-- Portal header -->
+    <header class="portal-header">
+
+        <a href="{{ url_for('home') }}">
+            <img
+                src="{{ url_for('static', filename='assets/images/epic-logo-transparent.png') }}"
+                alt="EPIC Logo"
+                class="portal-logo">
+        </a>
+
+        <a href="{{ url_for('home') }}" class="back-home">
+            <i data-lucide="arrow-left"></i>
+            Back to Home
+        </a>
+
+    </header>
+
+    <!-- Login section -->
+    <main class="login-section">
+
+        <div class="login-card">
+
+            <!-- Login heading -->
+            <div class="login-heading">
+
+                <div class="login-icon">
+                    <i data-lucide="lock-keyhole"></i>
+                </div>
+
+                <span class="portal-label">
+                    Called to Serve
+                </span>
+
+                <h1>Servers Portal</h1>
+
+                <div class="gold-divider"></div>
+
+                <p>
+                    Many gifts. One mission.
+                    United in Christ.
+                </p>
+
+            </div>
+
+            <!-- Login form -->
+<form id="login-form"
+      class="login-form"
+      method="POST"
+      action="{{ url_for('server_login') }}">
+
+    <!-- Protect against forged form submissions -->
+    <input type="hidden"
+           name="csrf_token"
+           value="{{ csrf_token() }}">
+
+               <!-- Display authentication errors -->
+    {% if error %}
+
+        <div class="login-error" role="alert">
+
+            <i data-lucide="circle-alert"></i>
+
+            <span>{{ error }}</span>
+
+        </div>
+
+    {% endif %}
+
+
+                <!-- Username -->
+                <div class="login-field">
+
+                    <label for="username">Username</label>
+
+                    <div class="input-wrapper">
+
+                        <i data-lucide="user"></i>
+
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            placeholder="firstname.lastname"
+                            autocomplete="username"
+                            autocapitalize="none"
+                            spellcheck="false"
+                            required>
+
+                    </div>
+
+                </div>
+
+                <!-- Password -->
+                <div class="login-field">
+
+                    <label for="password">Password</label>
+
+                    <div class="input-wrapper">
+
+                        <i data-lucide="lock"></i>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required>
+
+                        <button
+                            type="button"
+                            id="toggle-password"
+                            class="toggle-password"
+                            aria-label="Show password"
+                            aria-pressed="false">
+
+                            <i data-lucide="eye"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Password recovery placeholder -->
+                <div class="login-options">
+
+                    <span class="forgot-password">
+                        Forgot password?
+                    </span>
+
+                </div>
+
+                <!-- Sign in button -->
+<button
+    type="submit"
+    class="login-button">
+
+    <i data-lucide="log-in"></i>
+    Sign In
+
+</button>
+
+            </form>
+
+            <!-- Restricted access notice -->
+            <div class="login-notice">
+
+                <i data-lucide="shield-check"></i>
+
+                <span>
+                    Authorized EPIC servers only
+                </span>
+
+            </div>
+
+        </div>
+
+        <!-- Scripture -->
+        <div class="login-scripture">
+
+            <p>
+                “Serve one another through love.”
+            </p>
+
+            <span>Galatians 5:13</span>
+
+        </div>
+
+    </main>
+
+    <!-- Portal footer -->
+    <footer class="portal-footer">
+
+        <p>Everything's Possible In Christ</p>
+
+        <span>For the greater glory of God.</span>
+
+    </footer>
+
+    <!-- Lucide icons -->
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+    <!-- Portal JavaScript -->
+    <script src="{{ url_for('static', filename='portal.js') }}"></script>
+
+    <script>
+        lucide.createIcons();
+    </script>
+
+</body>
+
+</html>

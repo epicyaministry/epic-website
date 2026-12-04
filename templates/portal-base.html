@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}Servers Portal{% endblock %} | EPIC
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='portal.css') }}">
+</head>
+
+<body class="portal-workspace">
+
+    <!-- Permanent portal sidebar -->
+    <aside class="portal-sidebar">
+
+        <!-- EPIC identity -->
+        <div class="sidebar-brand">
+
+            <img src="{{ url_for('static', filename='assets/images/epic-logo-transparent.png') }}"
+                 alt="EPIC Logo">
+
+            <h2>EPIC</h2>
+            <p>Servers Portal</p>
+
+        </div>
+
+        <!-- Workspace navigation -->
+        <nav class="sidebar-navigation">
+
+            <p class="sidebar-label">Workspace</p>
+
+            <a href="{{ url_for('server_dashboard') }}"
+               class="sidebar-link {% if request.endpoint == 'server_dashboard' %}active{% endif %}">
+                <i data-lucide="layout-dashboard"></i>
+                Dashboard
+            </a>
+
+            <span class="sidebar-link unavailable">
+                <i data-lucide="users"></i>
+                My Committee
+            </span>
+
+            <span class="sidebar-link unavailable">
+                <i data-lucide="calendar-days"></i>
+                Calendar
+            </span>
+
+            <span class="sidebar-link unavailable">
+                <i data-lucide="list-checks"></i>
+                Tasks
+            </span>
+
+            <span class="sidebar-link unavailable">
+                <i data-lucide="megaphone"></i>
+                Announcements
+            </span>
+
+            <span class="sidebar-link unavailable">
+                <i data-lucide="folder"></i>
+                Documents
+            </span>
+
+            <span class="sidebar-link unavailable">
+                <i data-lucide="contact"></i>
+                Directory
+            </span>
+
+            <!-- Administrator navigation -->
+            {% if current_user.role == 'administrator' %}
+
+                <p class="sidebar-label">Administration</p>
+
+<!-- Administrator server management -->
+<a href="{{ url_for('manage_servers') }}"
+   class="sidebar-link {% if request.endpoint == 'manage_servers' %}active{% endif %}">
+
+    <i data-lucide="user-cog"></i>
+    Manage Servers
+
+</a>
+                <span class="sidebar-link unavailable">
+                    <i data-lucide="network"></i>
+                    Committees
+                </span>
+
+                <span class="sidebar-link unavailable">
+                    <i data-lucide="globe"></i>
+                    Website
+                </span>
+
+                <span class="sidebar-link unavailable">
+                    <i data-lucide="settings"></i>
+                    Settings
+                </span>
+
+            {% endif %}
+
+        </nav>
+
+        <!-- Sidebar footer -->
+        <div class="sidebar-footer">
+
+            <a href="{{ url_for('home') }}"
+               class="sidebar-link">
+                <i data-lucide="external-link"></i>
+                View Website
+            </a>
+
+            <!-- Secure logout -->
+            <form method="POST"
+                  action="{{ url_for('server_logout') }}">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+                <button type="submit" class="sidebar-logout">
+                    <i data-lucide="log-out"></i>
+                    Log Out
+                </button>
+
+            </form>
+
+        </div>
+
+    </aside>
+
+    <!-- Main workspace -->
+    <div class="workspace-main">
+
+        <!-- Workspace top bar -->
+        <header class="workspace-header">
+
+            <h2>
+                {% block page_title %}Dashboard{% endblock %}
+            </h2>
+
+            <div class="workspace-profile">
+
+                <div class="profile-avatar">
+                    {{ current_user.first_name[0] }}{{ current_user.last_name[0] }}
+                </div>
+
+                <div class="profile-information">
+
+                    <strong>{{ current_user.full_name }}</strong>
+
+                    <span>
+                        {{ current_user.role | capitalize }}
+                    </span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- Individual page content -->
+        <main class="workspace-content">
+
+            {% block content %}
+            {% endblock %}
+
+        </main>
+
+    </div>
+
+    <!-- Lucide icon library -->
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+    <script>
+        lucide.createIcons();
+    </script>
+
+</body>
+</html>

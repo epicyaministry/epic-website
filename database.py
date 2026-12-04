@@ -15,6 +15,8 @@ def initialize_database():
 
     # Connect to the database
     connection = sqlite3.connect(DATABASE_PATH)
+        # Enforce relationships between database tables
+    connection.execute("PRAGMA foreign_keys = ON")
 
     # Create a cursor to execute SQL commands
     cursor = connection.cursor()
@@ -24,8 +26,9 @@ def initialize_database():
         CREATE TABLE IF NOT EXISTS members (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
             first_name TEXT NOT NULL,
-            last_name TEXT NOT NULL,
-            email TEXT NOT NULL COLLATE NOCASE UNIQUE,
+last_name TEXT NOT NULL,
+username TEXT NOT NULL COLLATE NOCASE UNIQUE,
+email TEXT NOT NULL COLLATE NOCASE UNIQUE,
             phone TEXT NOT NULL,
             age INTEGER NOT NULL CHECK(age BETWEEN 18 AND 35),
             city TEXT,
@@ -38,6 +41,115 @@ def initialize_database():
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         )
     """)
+    # Create the private servers account table
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS servers (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            first_name TEXT NOT NULL,
+            last_name TEXT NOT NULL,
+            email TEXT NOT NULL COLLATE NOCASE UNIQUE,
+            password_hash TEXT,
+            role TEXT NOT NULL DEFAULT 'server'
+                CHECK(role IN (
+                    'administrator',
+                    'coordinator',
+                    'subcoordinator',
+                    'server'
+                )),
+            status TEXT NOT NULL DEFAULT 'invited'
+                CHECK(status IN (
+                    'invited',
+                    'active',
+                    'inactive'
+                )),
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )
+    """)
+
+        # Create the EPIC committees table
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS committees (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT NOT NULL UNIQUE,
+            description TEXT,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )
+    """)
+        # Connect servers to their assigned committees
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS server_committees (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            server_id INTEGER NOT NULL,
+            committee_id INTEGER NOT NULL,
+            position TEXT NOT NULL DEFAULT 'server'
+                CHECK(position IN (
+                    'director',
+                    'server'
+                )),
+            assigned_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+            FOREIGN KEY (server_id)
+                REFERENCES servers(id) ON DELETE CASCADE,
+
+            FOREIGN KEY (committee_id)
+                REFERENCES committees(id) ON DELETE CASCADE,
+
+            UNIQUE(server_id, committee_id)
+        )
+    """)
+
+    # Define EPIC's existing committees and ministry roles
+    epic_committees = [
+        (
+            "Secretary",
+            "Membership records and administrative responsibilities."
+        ),
+        (
+            "Treasury",
+            "Financial management, budgets and fundraising."
+        ),
+        (
+            "Social Media & Communications",
+            "Communications, photography and digital content."
+        ),
+        (
+            "Fellowship",
+            "Community gatherings and social activities."
+        ),
+        (
+            "Spiritual",
+            "Prayer, spiritual formation and faith activities."
+        ),
+        (
+            "Thursday",
+            "Planning and coordinating Thursday activities."
+        ),
+        (
+            "Assisting Members",
+            "Supporting committees and ministry activities."
+        )
+    ]
+    # Correct the Thursday committee name
+    cursor.execute("""
+        UPDATE committees
+        SET name = 'Thursday'
+        WHERE name = 'Invisday'
+    """)
+
+    # Rename Floater to Assisting Members
+    cursor.execute("""
+        UPDATE committees
+        SET name = 'Assisting Members',
+            description = 'Support other committees and assist with ministry activities as needed.'
+        WHERE name = 'Floater'
+    """)
+
+    # Insert committees without creating duplicates
+    cursor.executemany("""
+        INSERT INTO committees (name, description)
+        VALUES (?, ?)
+        ON CONFLICT(name) DO NOTHING
+    """, epic_committees)
 
     # Save changes and close the connection
     connection.commit()

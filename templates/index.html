@@ -34,115 +34,193 @@
     <li><a href="#gallery" data-i18n="navGallery">Gallery</a></li>
     <li><a href="#ministries" data-i18n="navMinistries">Ministries</a></li>
     <li><a href="#contact" data-i18n="navContact">Contact</a></li>
-    <!-- EPIC merchandise navigation -->
-<a href="{{ url_for('shop') }}" class="nav-shop">
-    <i data-lucide="shopping-bag"></i>
-    Shop
-    
-</a>
+    <!-- Bilingual merchandise navigation -->
+    <li>
+        <a href="{{ url_for('shop') }}" class="nav-shop">
+            <i data-lucide="shopping-bag"></i>
+            <span data-i18n="navShop">Shop</span>
+        </a>
+    </li>
+
 </ul>
+
+<!-- Navigation utilities -->
+<div class="nav-utilities">
+
     <!-- Website language selector -->
-<div class="language-switcher">
+    <div class="language-switcher">
 
-    <i data-lucide="globe"></i>
+        <i data-lucide="globe"></i>
 
-    <button type="button" class="language-btn active"
-        data-lang="en" aria-pressed="true">
-        EN
-    </button>
+        <button type="button" class="language-btn active"
+                data-lang="en" aria-pressed="true">
+            EN
+        </button>
 
-    <button type="button" class="language-btn"
-        data-lang="es" aria-pressed="false">
-        ES
-    </button>
+        <button type="button" class="language-btn"
+                data-lang="es" aria-pressed="false">
+            ES
+        </button>
+
+    </div>
+
+    <!-- Private Servers Portal -->
+    <a href="{{ url_for('server_login') }}"
+       class="portal-nav-button">
+
+        <i data-lucide="lock-keyhole"></i>
+        <span data-i18n="navPortal">Portal</span>
+
+    </a>
 
 </div>
+
     </nav>
 </header>
     <main>
         <!-- Hero section (the main banner) -->
-        <section id="home" class="hero">
-            <p class="hero-label">Faith. Community. Purpose.</p>
-            <h1>Everything's Possible<br>
-                <span>In Christ</span>
-            </h1>
+        <!-- Hero section (the main banner) -->
+<section id="home" class="hero">
 
-            <p class="hero-description">
-                A Catholic young adult community rooted in faith,
-                growing together and living for Christ.
-            </p>
+    <p class="hero-label" data-i18n="heroLabel">
+        Faith. Community. Purpose.
+    </p>
 
-            <div class="hero-buttons">
-                <a href="join.html" class="btn-primary">
-                    Join Our Community
-                </a>
-                <a href="#events" class="btn-secondary">
-                    Upcoming Events
-                </a>
-            </div>
-        </section>
+    <h1>
+        <span data-i18n="heroTitle"
+              style="color: inherit; font-style: inherit;">Everything's Possible</span><br>
+        <span data-i18n="heroTitleAccent">In Christ</span>
+    </h1>
+
+    <p class="hero-description" data-i18n="heroDescription">
+        A Catholic young adult community rooted in faith,
+        growing together and living for Christ.
+    </p>
+
+    <div class="hero-buttons">
+
+        <a href="join.html" class="btn-primary"
+           data-i18n="joinCommunity">
+            Join Our Community
+        </a>
+
+        <a href="#events" class="btn-secondary"
+           data-i18n="upcomingEvents">
+            Upcoming Events
+        </a>
+
+    </div>
+
+</section>
         
         <!-- About EPIC -->
-        <section id="about" class="about">
-            <p class="section-label">Discover EPIC</p>
-            <h2>Rooted in Faith. United in Christ.</h2>
-            <div class="gold-divider"></div>
-            <p class="about-description">
-            We are a Catholic young adult community at
-            St. Anthony of Padua Church in Passaic,
-            New Jersey, seeking to grow closer to Christ
-            through faith, friendship and service.
-            </p>
+        <!-- About EPIC -->
+<section id="about" class="about">
 
-            <!-- Four pillars -->
-            <h3>Our Four Pillars</h3>
+    <p class="section-label" data-i18n="aboutLabel">
+        Discover EPIC
+    </p>
 
-            <div class="pillars">
-                <article class="pillar">
-                <div class="pillar-icon">
-                    <i data-lucide="church"></i>
-                </div>
-                    <h4>Prayer</h4>
-                    <p>Deepening our relationship with God.</p>
-                </article>
+    <h2 data-i18n="aboutTitle">
+        Rooted in Faith. United in Christ.
+    </h2>
 
-                <article class="pillar">
-                    <div class="pillar-icon">
-                        <i data-lucide="book-open"></i>
-                    </div>
-                    <h4>Formation</h4>
-                    <p>Discovering and understanding our
-                    Catholic faith.</p>
-                </article>
+    <div class="gold-divider"></div>
 
-                <article class="pillar">
-                    <div class="pillar-icon">
-                        <i data-lucide="users"></i>
-                    </div>
-                    <h4>Fellowship</h4>
-                    <p>Building authentic friendships
-                    rooted in Christ.</p>
-                </article>
+    <p class="about-description" data-i18n="aboutDescription">
+        We are a Catholic young adult community at
+        St. Anthony of Padua Church in Passaic,
+        New Jersey, seeking to grow closer to Christ
+        through faith, friendship and service.
+    </p>
 
-                <article class="pillar">
-                    <div class="pillar-icon">
-                        <i data-lucide="hand-heart"></i>
-                    </div>
-                    <h4>Service</h4>
-                    <p>Living our faith through love
-                    and action.</p>
-                </article>
+    <!-- Four pillars -->
+    <h3 data-i18n="pillarsTitle">Our Four Pillars</h3>
+
+    <div class="pillars">
+
+        <!-- Prayer -->
+        <article class="pillar">
+            <div class="pillar-icon">
+                <i data-lucide="church"></i>
             </div>
-        </section>
-    <!-- Upcoming Events section -->
-        <section id="events" class="events">
-            <p class="section-label">Grow With Us</p>
-            <h2>Upcoming Events</h2>
-            <div class="gold-divider"></div>
-            <p class="events-description">
-                Encounter Christ. Build friendships.
-                Be part of something greater.
+
+            <h4 data-i18n="prayerTitle">Prayer</h4>
+
+            <p data-i18n="prayerDescription">
+                Deepening our relationship with God.
             </p>
+        </article>
+
+        <!-- Formation -->
+        <article class="pillar">
+            <div class="pillar-icon">
+                <i data-lucide="book-open"></i>
+            </div>
+
+            <h4 data-i18n="formationTitle">Formation</h4>
+
+            <p data-i18n="formationDescription">
+                Discovering and understanding our Catholic faith.
+            </p>
+        </article>
+
+        <!-- Fellowship -->
+        <article class="pillar">
+            <div class="pillar-icon">
+                <i data-lucide="users"></i>
+            </div>
+
+            <h4 data-i18n="fellowshipTitle">Fellowship</h4>
+
+            <p data-i18n="fellowshipDescription">
+                Building authentic friendships rooted in Christ.
+            </p>
+        </article>
+
+        <!-- Service -->
+        <article class="pillar">
+            <div class="pillar-icon">
+                <i data-lucide="hand-heart"></i>
+            </div>
+
+            <h4 data-i18n="serviceTitle">Service</h4>
+
+            <p data-i18n="serviceDescription">
+                Living our faith through love and action.
+            </p>
+        </article>
+
+    </div>
+
+</section>
+    <!-- Upcoming Events section -->
+    <!-- Upcoming Events section -->
+<section id="events" class="events">
+
+    <!-- Section heading -->
+    <div class="section-heading">
+
+        <i data-lucide="calendar-days"
+           class="section-icon"></i>
+
+        <p class="section-label" data-i18n="eventsLabel">
+            Grow With Us
+        </p>
+
+        <h2 data-i18n="upcomingEvents">
+            Upcoming Events
+        </h2>
+
+        <div class="gold-divider"></div>
+
+        <p class="events-description"
+           data-i18n="eventsDescription">
+            Encounter Christ. Build friendships.
+            Be part of something greater.
+        </p>
+
+    </div>
 
             <!-- Events grid -->
             <!-- Automatically generated event cards -->
@@ -165,27 +243,37 @@
 
         </div>
 
-        <!-- Days of the week -->
-        <div class="calendar-weekdays">
-            <span>Sun</span>
-            <span>Mon</span>
-            <span>Tue</span>
-            <span>Wed</span>
-            <span>Thu</span>
-            <span>Fri</span>
-            <span>Sat</span>
-        </div>
+        <!-- Bilingual calendar weekdays -->
+<div class="calendar-weekdays">
+    <span data-i18n="daySun">Sun</span>
+    <span data-i18n="dayMon">Mon</span>
+    <span data-i18n="dayTue">Tue</span>
+    <span data-i18n="dayWed">Wed</span>
+    <span data-i18n="dayThu">Thu</span>
+    <span data-i18n="dayFri">Fri</span>
+    <span data-i18n="daySat">Sat</span>
+</div>
 
         <!-- JavaScript will generate the dates here -->
         <div id="calendar-days" class="calendar-days"></div>
-        <!-- Selected date information -->
+
+        <!-- Bilingual selected date information -->
         <div id="calendar-event-info" class="calendar-event-info">
-            <h4>Select a date</h4>
-            <p>Click on a date to discover upcoming events.</p>
+
+            <h4 data-i18n="selectDate">
+                Select a date
+            </h4>
+
+            <p data-i18n="calendarInstructions">
+                Click on a date to discover upcoming events.
+            </p>
+
         </div>
+
     </div>
+
 </section>
-<!-- Gospel of the Week Section -->
+<!-- Bilingual Gospel of the Week Section -->
 <section id="gospel" class="gospel-section">
 
     <!-- Section introduction -->
@@ -193,13 +281,19 @@
 
         <i data-lucide="book-open" class="gospel-icon"></i>
 
-        <p class="section-label">Nourished by the Word</p>
+        <p class="section-label" data-i18n="gospelLabel">
+            Nourished by the Word
+        </p>
 
-        <h2>Gospel of the Week</h2>
+        <h2 data-i18n="gospelTitle">
+            Gospel of the Week
+        </h2>
 
         <div class="gold-divider"></div>
 
-        <p>Encounter Christ through His living Word.</p>
+        <p data-i18n="gospelDescription">
+            Encounter Christ through His living Word.
+        </p>
 
     </div>
 
@@ -213,24 +307,27 @@
         <blockquote id="gospel-verse"></blockquote>
 
         <!-- Bible translation attribution -->
-<p id="gospel-translation" class="gospel-translation"></p>
+        <p id="gospel-translation" class="gospel-translation"></p>
 
         <div class="gospel-divider"></div>
 
-        <!-- Weekly reflection -->
+        <!-- Optional weekly reflection -->
+        <div id="gospel-reflection-section" hidden>
 
-<!-- Optional weekly reflection -->
-<div id="gospel-reflection-section" hidden>
+            <h3 data-i18n="gospelReflection">
+                A Moment of Reflection
+            </h3>
 
-    <h3>A Moment of Reflection</h3>
+            <p id="gospel-reflection"></p>
 
-    <p id="gospel-reflection"></p>
+        </div>
 
-</div>
         <!-- Meditation question -->
         <div class="gospel-meditation">
 
-            <h4>Reflect This Week</h4>
+            <h4 data-i18n="gospelMeditation">
+                Reflect This Week
+            </h4>
 
             <p id="gospel-question"></p>
 
@@ -242,14 +339,18 @@
            target="_blank"
            rel="noopener noreferrer">
 
-            Read the Full Gospel
+            <span data-i18n="gospelReadMore">
+                Read the Full Gospel
+            </span>
+
             <i data-lucide="arrow-right"></i>
 
         </a>
 
     </article>
 
-    <p class="gospel-footer">
+    <!-- Scripture footer -->
+    <p class="gospel-footer" data-i18n="gospelFooter">
         “Your word is a lamp for my feet,
         a light for my path.” — Psalm 119:105
     </p>
@@ -257,52 +358,84 @@
 </section>
 
 <!-- Ministries and Leadership Section -->
+<!-- Bilingual Ministries and Leadership Section -->
 <section id="ministries" class="ministries-section">
 
-    <!-- Section Introduction -->
+    <!-- Section introduction -->
     <div class="section-heading">
-        <p class="section-label">Called to Serve</p>
-        <h2>Meet Our EPIC Team</h2>
+
+        <p class="section-label" data-i18n="ministriesLabel">
+            Called to Serve
+        </p>
+
+        <h2 data-i18n="ministriesTitle">
+            Meet Our EPIC Team
+        </h2>
+
         <div class="gold-divider"></div>
-        <p>Many gifts. One mission. United in Christ.</p>
+
+        <p data-i18n="ministriesDescription">
+            Many gifts. One mission. United in Christ.
+        </p>
+
     </div>
 
     <!-- Leadership Team -->
     <div class="leadership-section">
-        <h3>Our Leadership</h3>
+
+        <h3 data-i18n="leadershipTitle">Our Leadership</h3>
 
         <!-- Coordinator -->
         <div id="coordinator" class="coordinator"></div>
 
         <!-- Subcoordinators -->
         <div id="subcoordinators" class="subcoordinators"></div>
+
     </div>
 
     <!-- EPIC Committees -->
     <div class="committees-section">
-        <h3>Our Committees</h3>
+
+        <h3 data-i18n="committeesTitle">Our Committees</h3>
 
         <!-- Committees automatically generated by JavaScript -->
         <div id="committees-grid" class="committees-grid"></div>
+
     </div>
 
     <!-- Scripture Quote -->
     <div class="ministries-quote">
-        <p>He said to them, "Come after me, and I will make you fishers of men."</p>
-        <span>Matthew 4:19</span>
+
+        <p data-i18n="ministriesQuote">
+            He said to them, "Come after me, and I will make you fishers of men."
+        </p>
+
+        <span data-i18n="ministriesVerse">Matthew 4:19</span>
+
     </div>
+
 </section>
 
-<!-- Contact and Connect Section -->
+<!-- Bilingual Contact and Connect Section -->
 <section id="contact" class="contact-section">
 
     <!-- Section introduction -->
     <div class="section-heading">
-        <p class="section-label">You Belong Here</p>
-        <h2>Let's Connect</h2>
+
+        <p class="section-label" data-i18n="contactLabel">
+            You Belong Here
+        </p>
+
+        <h2 data-i18n="contactTitle">Let's Connect</h2>
+
         <div class="gold-divider"></div>
-        <p>Whether you're looking to grow in faith, find community
-            or simply learn more, we'd love to hear from you.</p>
+
+        <p data-i18n="contactDescription">
+            Whether you're looking to grow in faith,
+            find community or simply learn more,
+            we'd love to hear from you.
+        </p>
+
     </div>
 
     <!-- Contact cards -->
@@ -310,142 +443,206 @@
 
         <!-- Parish location -->
         <article class="contact-card">
+
             <i data-lucide="map-pin"></i>
-            <h3>Visit Us</h3>
-            <p>St. Anthony of Padua Church</p>
+
+            <h3 data-i18n="visitUs">Visit Us</h3>
+
+            <p data-i18n="churchName">
+                St. Anthony of Padua Church
+            </p>
+
             <p>101–103 Myrtle Avenue, Passaic, NJ</p>
 
             <a href="https://www.google.com/maps/search/?api=1&query=St+Anthony+of+Padua+Church+Passaic+NJ"
-                target="_blank" rel="noopener noreferrer">
+               target="_blank"
+               rel="noopener noreferrer"
+               data-i18n="getDirections">
                 Get Directions
             </a>
+
         </article>
 
         <!-- Weekly gatherings -->
         <article class="contact-card">
-            <i data-lucide="calendar-days"></i>
-            <h3>Join Us</h3>
-            <p>Every Thursday</p>
-            <p>7:00 PM Mass, followed by our gathering.</p>
 
-            <a href="#events">Upcoming Events</a>
+            <i data-lucide="calendar-days"></i>
+
+            <h3 data-i18n="joinUs">Join Us</h3>
+
+            <p data-i18n="everyThursday">Every Thursday</p>
+
+            <p data-i18n="meetingTime">
+                7:00 PM Mass, followed by our gathering.
+            </p>
+
+            <a href="#events" data-i18n="upcomingEvents">
+                Upcoming Events
+            </a>
+
         </article>
 
         <!-- Instagram -->
         <article class="contact-card">
+
             <i data-lucide="instagram"></i>
-            <h3>Follow Us</h3>
+
+            <h3 data-i18n="followUs">Follow Us</h3>
+
             <p>@epicyoungadultgroup</p>
-            <p>Stay connected with our community.</p>
+
+            <p data-i18n="stayConnected">
+                Stay connected with our community.
+            </p>
 
             <a href="https://www.instagram.com/epicyoungadultgroup/"
-                target="_blank" rel="noopener noreferrer">
+               target="_blank"
+               rel="noopener noreferrer"
+               data-i18n="visitInstagram">
                 Visit Instagram
             </a>
+
         </article>
 
         <!-- Email -->
         <article class="contact-card">
-            <i data-lucide="mail"></i>
-            <h3>Email Us</h3>
-            <p>epicyaministry@gmail.com</p>
-            <p>Questions? We'd love to hear from you.</p>
 
-            <a href="mailto:epicyaministry@gmail.com">
+            <i data-lucide="mail"></i>
+
+            <h3 data-i18n="emailUs">Email Us</h3>
+
+            <p>epicyaministry@gmail.com</p>
+
+            <p data-i18n="contactQuestions">
+                Questions? We'd love to hear from you.
+            </p>
+
+            <a href="mailto:epicyaministry@gmail.com"
+               data-i18n="sendEmail">
                 Send an Email
             </a>
+
         </article>
 
     </div>
 
     <!-- Invitation to join EPIC -->
     <div class="contact-cta">
-        <h3>Ready to Be Part of EPIC?</h3>
-        <p>Come as you are. Grow with us.
-            Discover what God has in store for you.</p>
 
-        <!-- Link to new member registration -->
-<a href="join.html" class="btn-primary">
-    Join Our Community
-</a>
+        <h3 data-i18n="contactCtaTitle">
+            Ready to Be Part of EPIC?
+        </h3>
+
+        <p data-i18n="contactCtaDescription">
+            Come as you are. Grow with us.
+            Discover what God has in store for you.
+        </p>
+
+        <a href="join.html"
+           class="btn-primary"
+           data-i18n="joinCommunity">
+            Join Our Community
+        </a>
+
     </div>
 
 </section>
 </main>
 <!-- Website Footer -->
+<!-- Bilingual Website Footer -->
 <footer class="site-footer">
 
     <div class="footer-grid">
 
         <!-- EPIC identity -->
         <div class="footer-brand">
+
             <img src="{{ url_for('static', filename='assets/images/epic-logo-transparent.png') }}"
-     alt="EPIC Young Adult Ministry Logo">
+                 alt="EPIC Young Adult Ministry Logo">
 
             <h3>EPIC</h3>
 
-            <p class="footer-motto">
+            <p class="footer-motto" data-i18n="footerMotto">
                 Everything's Possible In Christ
             </p>
 
-            <p>A Catholic young adult community rooted
-                in faith, fellowship and service.</p>
+            <p data-i18n="footerDescription">
+                A Catholic young adult community rooted
+                in faith, fellowship and service.
+            </p>
+
         </div>
 
         <!-- Quick navigation links -->
         <div class="footer-links">
-            <h3>Quick Links</h3>
 
-            <a href="#home">Home</a>
-            <a href="#about">About Us</a>
-            <a href="#events">Events</a>
-            <a href="#ministries">Ministries</a>
-            <a href="#contact">Contact</a>
+            <h3 data-i18n="quickLinks">Quick Links</h3>
+
+            <a href="#home" data-i18n="navHome">Home</a>
+            <a href="#about" data-i18n="navAbout">About Us</a>
+            <a href="#events" data-i18n="navEvents">Events</a>
+            <a href="#ministries" data-i18n="navMinistries">Ministries</a>
+            <a href="#contact" data-i18n="navContact">Contact</a>
+
         </div>
 
         <!-- Contact information -->
         <div class="footer-contact">
-            <h3>Stay Connected</h3>
+
+            <h3 data-i18n="footerStayConnected">
+                Stay Connected
+            </h3>
 
             <p>
                 <i data-lucide="map-pin"></i>
-                St. Anthony of Padua Church, Passaic, NJ
+                <span data-i18n="footerLocation">
+                    St. Anthony of Padua Church, Passaic, NJ
+                </span>
             </p>
 
             <p>
                 <i data-lucide="calendar-days"></i>
-                Thursdays at 7:00 PM
+                <span data-i18n="footerMeetingTime">
+                    Thursdays at 7:00 PM
+                </span>
             </p>
 
             <!-- Social media icons -->
             <div class="footer-social">
 
                 <a href="https://www.instagram.com/epicyoungadultgroup/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="EPIC Instagram">
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="EPIC Instagram">
                     <i data-lucide="instagram"></i>
                 </a>
 
                 <a href="mailto:epicyaministry@gmail.com"
-                    aria-label="Email EPIC">
+                   aria-label="Email EPIC">
                     <i data-lucide="mail"></i>
                 </a>
 
             </div>
+
         </div>
 
     </div>
 
     <!-- Copyright information -->
     <div class="footer-bottom">
-        <p>&copy; <span id="copyright-year"></span>
-            EPIC Young Adults Ministry.
-            All rights reserved.</p>
 
-        <p class="footer-dedication">
+        <p>
+            &copy; <span id="copyright-year"></span>
+            EPIC Young Adults Ministry.
+            <span data-i18n="footerRights">
+                All rights reserved.
+            </span>
+        </p>
+
+        <p class="footer-dedication" data-i18n="footerDedication">
             For the greater glory of God.
         </p>
+
     </div>
 
 </footer>

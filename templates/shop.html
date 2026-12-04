@@ -24,9 +24,48 @@
                  class="shop-logo">
         </a>
 
+        <!-- Language selector -->
+        <div class="language-switcher">
+
+            <i data-lucide="globe"></i>
+
+            <button type="button"
+                    class="language-btn active"
+                    data-lang="en"
+                    aria-pressed="true">
+                EN
+            </button>
+
+            <button type="button"
+                    class="language-btn"
+                    data-lang="es"
+                    aria-pressed="false">
+                ES
+            </button>
+
+        </div>
+
+        <!-- Return to homepage -->
         <a href="{{ url_for('home') }}" class="shop-back">
+
             <i data-lucide="arrow-left"></i>
-            Back to Home
+
+            <span data-i18n="backHome">
+                Back to Home
+            </span>
+
+        </a>
+
+        <!-- Shopping bag with live item counter -->
+        <a href="{{ url_for('cart') }}"
+           class="cart-link"
+           aria-label="View shopping bag"
+           data-i18n-aria="viewBag">
+
+            <i data-lucide="shopping-bag"></i>
+
+            <span class="cart-count">0</span>
+
         </a>
 
     </header>
@@ -34,13 +73,17 @@
     <!-- Shop introduction -->
     <section class="shop-hero">
 
-        <p class="section-label">Wear Your Faith</p>
+        <p class="section-label" data-i18n="shopLabel">
+            Wear Your Faith
+        </p>
 
-        <h1>The EPIC Shop</h1>
+        <h1 data-i18n="shopTitle">
+            The EPIC Shop
+        </h1>
 
         <div class="gold-divider"></div>
 
-        <p>
+        <p data-i18n="shopDescription">
             More than merchandise. A reminder that
             everything is possible in Christ.
         </p>
@@ -52,33 +95,47 @@
 
         <div class="section-heading">
 
-            <p class="section-label">Made for the Mission</p>
+            <p class="section-label" data-i18n="catalogLabel">
+                Made for the Mission
+            </p>
 
-            <h2>Explore Our Collection</h2>
+            <h2 data-i18n="catalogTitle">
+                Explore Our Collection
+            </h2>
 
             <div class="gold-divider"></div>
 
         </div>
-<!-- Merchandise category filters -->
-<div class="shop-filters">
 
-    <button class="filter-btn active" data-category="All Products">
-        All Products
-    </button>
+        <!-- Merchandise category filters -->
+        <div class="shop-filters">
 
-    <button class="filter-btn" data-category="Apparel">
-        Apparel
-    </button>
+            <button class="filter-btn active"
+                    data-category="All Products"
+                    data-i18n="allProducts">
+                All Products
+            </button>
 
-    <button class="filter-btn" data-category="Accessories">
-        Accessories
-    </button>
+            <button class="filter-btn"
+                    data-category="Apparel"
+                    data-i18n="apparel">
+                Apparel
+            </button>
 
-    <button class="filter-btn" data-category="Collections">
-        Collections
-    </button>
+            <button class="filter-btn"
+                    data-category="Accessories"
+                    data-i18n="accessories">
+                Accessories
+            </button>
 
-</div>
+            <button class="filter-btn"
+                    data-category="Collections"
+                    data-i18n="collections">
+                Collections
+            </button>
+
+        </div>
+
         <!-- Products will be loaded here -->
         <div id="products-grid" class="products-grid"></div>
 
@@ -87,22 +144,36 @@
     <!-- Shop footer -->
     <footer class="shop-footer">
 
-        <p>Wear your faith. Share His love.</p>
+        <p data-i18n="shopFooter">
+            Wear your faith. Share His love.
+        </p>
 
-        <p>Everything’s Possible In Christ.</p>
+        <p data-i18n="footerMotto">
+            Everything’s Possible In Christ.
+        </p>
 
     </footer>
 
     <!-- Lucide icons -->
     <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 
+    <!-- Website translations -->
+    <script src="{{ url_for('static', filename='translations.js') }}"></script>
+
+    <!-- EPIC merchandise data -->
+    <script src="{{ url_for('static', filename='products.js') }}"></script>
+
+    <!-- Shared shopping cart functionality -->
+    <script src="{{ url_for('static', filename='cart.js') }}"></script>
+
+    <!-- Shop functionality -->
+    <script src="{{ url_for('static', filename='shop.js') }}"></script>
+
+    <!-- Activate icons -->
     <script>
         lucide.createIcons();
     </script>
-<!-- EPIC merchandise data -->
-<script src="{{ url_for('static', filename='products.js') }}"></script>
-<!-- Shop functionality -->
-<script src="{{ url_for('static', filename='shop.js') }}"></script>
+
 </body>
 
 </html>

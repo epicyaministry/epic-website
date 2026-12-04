@@ -1,0 +1,170 @@
+{% extends "portal-base.html" %}
+
+{% block title %}Manage Servers{% endblock %}
+
+{% block page_title %}Manage Servers{% endblock %}
+
+{% block content %}
+
+    <!-- Page heading -->
+    <section class="dashboard-welcome">
+
+        <p class="portal-label">Administration</p>
+
+        <h1>Manage Servers</h1>
+
+        <p>Manage EPIC's internal team and account permissions.</p>
+
+        <!-- Create a new server account -->
+<a href="{{ url_for('add_server') }}"
+   class="portal-primary-button add-server-button">
+
+    <i data-lucide="user-plus"></i>
+    Add Server
+
+</a>
+
+    </section>
+
+    <!-- Account statistics -->
+    <section class="dashboard-stats">
+
+        <article class="stat-card">
+            <i data-lucide="users"></i>
+            <h2>{{ total_servers }}</h2>
+            <p>Total Accounts</p>
+        </article>
+
+        <article class="stat-card">
+            <i data-lucide="user-check"></i>
+            <h2>{{ active_servers }}</h2>
+            <p>Active Accounts</p>
+        </article>
+
+        <article class="stat-card">
+            <i data-lucide="mail"></i>
+            <h2>{{ invited_servers }}</h2>
+            <p>Invited Accounts</p>
+        </article>
+
+        <article class="stat-card">
+            <i data-lucide="user-x"></i>
+            <h2>{{ inactive_servers }}</h2>
+            <p>Inactive Accounts</p>
+        </article>
+
+    </section>
+
+    <!-- Server directory -->
+    <section class="dashboard-panel">
+
+        <div class="panel-heading">
+            <h2>Server Directory</h2>
+            <p>All registered EPIC server accounts.</p>
+        </div>
+<!-- Server search and filters -->
+<div class="server-filters">
+
+    <div class="server-search">
+        <i data-lucide="search"></i>
+
+        <input type="search"
+               id="server-search"
+               aria-label="Search servers"
+               placeholder="Search by name, username or email...">
+    </div>
+
+    <select id="role-filter" aria-label="Filter by role">
+        <option value="all">All Roles</option>
+        <option value="administrator">Administrator</option>
+        <option value="coordinator">Coordinator</option>
+        <option value="subcoordinator">Subcoordinator</option>
+        <option value="server">Server</option>
+    </select>
+
+    <select id="status-filter" aria-label="Filter by status">
+        <option value="all">All Statuses</option>
+        <option value="active">Active</option>
+        <option value="invited">Invited</option>
+        <option value="inactive">Inactive</option>
+    </select>
+
+</div>
+
+<p id="server-results" aria-live="polite"></p>
+        <div class="server-table-wrapper">
+
+            <table class="server-table">
+
+                <thead>
+                    <tr>
+                        <th>Server</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+{% for server in servers %}
+
+<tr class="server-row"
+    data-role="{{ server.role }}"
+    data-status="{{ server.status }}">
+
+                        <td>
+                            <div class="server-identity">
+
+                                <div class="profile-avatar">
+                                    {{ server.first_name[0] }}{{ server.last_name[0] }}
+                                </div>
+
+                                <div>
+                                    <strong>
+                                        {{ server.first_name }}
+                                        {{ server.last_name }}
+                                    </strong>
+
+                                    <span class="server-username">
+                                        {{ server.username }}
+                                    </span>
+                                </div>
+
+                            </div>
+                        </td>
+
+                        <td>{{ server.email }}</td>
+
+                        <td>{{ server.role | capitalize }}</td>
+
+                        <td>
+                            <span class="account-status status-{{ server.status }}">
+                                {{ server.status | capitalize }}
+                            </span>
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="4">
+                            No server accounts found.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+<!-- Server directory functionality -->
+<script src="{{ url_for('static', filename='server-management.js') }}"></script>
+
+{% endblock %}

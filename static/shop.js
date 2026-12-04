@@ -1,5 +1,26 @@
+// Keep track of the selected merchandise category
+let selectedCategory = "All Products";
+
+// Connect product categories to translation keys
+const categoryTranslationKeys = {
+    "All Products": "allProducts",
+    "Apparel": "apparel",
+    "Accessories": "accessories",
+    "Collections": "collections"
+};
+
 // Display merchandise products
-function renderProducts(category = "All Products") {
+function renderProducts(category = selectedCategory) {
+
+    // Remember the selected category
+    selectedCategory = category;
+
+    // Determine the current website language
+    const language = document.documentElement.lang === "es"
+        ? "es"
+        : "en";
+
+    const t = translations[language];
 
     const grid = document.getElementById("products-grid");
 
@@ -12,18 +33,25 @@ function renderProducts(category = "All Products") {
     // Clear previous products
     grid.innerHTML = "";
 
-    // Display a message if the category is empty
+    // Display a translated message if the category is empty
     if (filteredProducts.length === 0) {
+
         grid.innerHTML = `
             <p class="empty-products">
-                No products in this category yet.
+                ${t.noProducts}
             </p>
         `;
+
         return;
     }
 
     // Generate each product card
     filteredProducts.forEach(product => {
+
+        // Translate the product category
+        const translatedCategory =
+            t[categoryTranslationKeys[product.category]]
+            || product.category;
 
         grid.innerHTML += `
             <article class="product-card">
@@ -34,7 +62,7 @@ function renderProducts(category = "All Products") {
                         ? `<img src="${product.images[0]}"
                                 alt="${product.name}">`
                         : `<i data-lucide="shopping-bag"></i>
-                           <span>Coming Soon</span>`
+                           <span>${t.comingSoon}</span>`
                     }
 
                 </div>
@@ -42,7 +70,7 @@ function renderProducts(category = "All Products") {
                 <div class="product-info">
 
                     <p class="product-category">
-                        ${product.category}
+                        ${translatedCategory}
                     </p>
 
                     <h3>${product.name}</h3>
@@ -51,9 +79,10 @@ function renderProducts(category = "All Products") {
                         $${product.price.toFixed(2)}
                     </p>
 
-                    <button class="product-button" disabled>
-                        View Product
-                    </button>
+                    <a href="/shop/product/${product.id}"
+                       class="product-button">
+                        ${t.viewProduct}
+                    </a>
 
                 </div>
 

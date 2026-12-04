@@ -1,7 +1,31 @@
 // EPIC merchandise catalog
 
 const products = [
+// Jeremiah 1:5 Retreat Hoodie
+    {
+        id: "jeremiah-1-5-hoodie",
 
+        name: "Jeremiah 1:5 Hoodie",
+
+        category: "Apparel",
+
+        price: 65.00,
+
+        description: "Inspired by our EPIC Retreat and Jeremiah 1:5, this hoodie is a reminder that you are known, loved, and chosen by God for a purpose. Wear your faith and carry the retreat experience with you.",
+
+// Product photographs
+images: [
+    "/static/assets/images/products/jeremiah-hoodie-front.jpg",
+    "/static/assets/images/products/jeremiah-hoodie-back.jpg"
+],
+        sizes: ["S", "M", "L", "XL", "2XL", "3XL"],
+
+        colors: ["Burgundy"],
+
+        available: true,
+
+        featured: true
+    },
     {
         id: "epic-signature-tee",
         name: "EPIC Signature Tee",
@@ -40,5 +64,4 @@ const products = [
         available: true,
         featured: false
     }
-
 ];
