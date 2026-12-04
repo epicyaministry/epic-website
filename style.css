@@ -344,3 +344,129 @@ main {
     color: var(--gold);
     stroke-width: 1.5;
 }
+
+/* 8. Upcoming Events section */
+
+.events {
+    background-color: #F2EDE4;
+    padding: 90px 6%;
+    text-align: center;
+}
+
+.events h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(30px, 4vw, 48px);
+    font-weight: normal;
+}
+
+.events-description {
+    color: var(--gray);
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+/* Events grid */
+.events-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 1200px;
+    margin: 40px auto 0;
+}
+
+/* Individual event card */
+.event-card {
+    background-color: var(--white);
+    text-align: left;
+    overflow: hidden;
+    border: 1px solid #E5DCCB;
+    transition: 0.3s;
+}
+
+.event-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* Event photograph */
+.event-image {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+/* Event card information */
+.event-content {
+    padding: 25px;
+}
+
+.event-category {
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.event-content h3 {
+    font-family: Georgia, serif;
+    font-size: 26px;
+    font-weight: normal;
+}
+
+/* Event date, time and location */
+.event-details p {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--gray);
+}
+
+/* Event detail icons */
+.event-details svg {
+    width: 18px;
+    height: 18px;
+    color: var(--gold);
+    flex-shrink: 0;
+}
+
+.event-description {
+    color: var(--gray);
+    line-height: 1.7;
+    border-top: 1px solid #E5DCCB;
+    padding-top: 20px;
+}
+
+/* Event button */
+.event-button {
+    display: block;
+    background-color: var(--gold);
+    color: var(--white);
+    text-decoration: none;
+    text-align: center;
+    padding: 12px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.event-button:hover {
+    background-color: var(--charcoal);
+}
+/* Responsive events grid */
+
+@media (max-width: 1024px) {
+    .events-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .events-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .events {
+        padding: 60px 24px;
+    }
+}
