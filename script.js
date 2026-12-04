@@ -287,3 +287,87 @@ const eventDate = event.recurring
 
 // Display all events when the website loads
 renderEvents();
+
+// Generate a member's portrait and information
+function createMember(member, role) {
+
+    // Use a photograph if available, otherwise use a placeholder
+    const portrait = member.image
+        ? `<img src="${member.image}" alt="${member.name}">`
+        : `<i data-lucide="user-round"></i>`;
+
+    return `
+        <div class="team-member">
+            <div class="member-portrait">
+                ${portrait}
+            </div>
+            <h4>${member.name}</h4>
+            <p class="member-role">${role}</p>
+        </div>
+    `;
+}
+
+// Generate the leadership team
+function renderLeadership() {
+
+    const coordinator = document.getElementById("coordinator");
+    const subcoordinators = document.getElementById("subcoordinators");
+
+    coordinator.innerHTML = "";
+    subcoordinators.innerHTML = "";
+
+    leadership.forEach(function (member) {
+
+        if (member.role === "Coordinator") {
+            coordinator.innerHTML += createMember(member, member.role);
+        } else {
+            subcoordinators.innerHTML += createMember(member, member.role);
+        }
+
+    });
+}
+
+// Generate all EPIC committees
+function renderCommittees() {
+
+    const grid = document.getElementById("committees-grid");
+
+    grid.innerHTML = "";
+
+    committees.forEach(function (committee) {
+
+        grid.innerHTML += `
+            <article class="committee-card">
+
+                <div class="committee-heading">
+                    <i data-lucide="${committee.icon}"></i>
+                    <h3>${committee.name}</h3>
+                    <p>${committee.description}</p>
+                </div>
+
+                <div class="committee-director">
+                    ${(committee.directors || []).map(director =>
+                        createMember(director, "Director")
+                    ).join("")}
+                </div>
+
+                <div class="committee-servers">
+                    ${(committee.servers || []).map(server =>
+                        createMember(server, "Server")
+                    ).join("")}
+                </div>
+
+            </article>
+        `;
+    });
+}
+
+// Display leadership and committees
+renderLeadership();
+renderCommittees();
+
+// Activate the newly generated Lucide icons
+lucide.createIcons();
+// Automatically update the copyright year
+document.getElementById("copyright-year").textContent =
+    new Date().getFullYear();

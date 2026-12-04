@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Join Our Community | EPIC Young Adults</title>
+
+    <!-- Connect to our existing stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Registration page header -->
+    <header class="registration-header">
+
+        <a href="index.html">
+            <img src="assets/images/epic-logo-transparent.png"
+                alt="EPIC Logo">
+        </a>
+
+        <a href="index.html" class="back-home">
+            Back to Home
+        </a>
+
+    </header>
+
+    <main>
+
+        <!-- Registration section -->
+        <section class="registration-section">
+
+            <div class="section-heading">
+                <p class="section-label">Your Journey Starts Here</p>
+
+                <h1>Become Part of EPIC</h1>
+
+                <div class="gold-divider"></div>
+
+                <p>Come as you are. Grow in faith.
+                    Find your community.</p>
+                <p>Open to young adults ages 18-35</p>
+            </div>
+
+            <!-- Registration form will go here -->
+            <!-- New member registration form -->
+<form id="registration-form" class="registration-form">
+
+    <h2>Tell Us About Yourself</h2>
+    <p>We look forward to getting to know you!</p>
+    <p class="required-note">* Required fields</p>
+
+    <!-- Personal information -->
+    <div class="form-grid">
+
+        <div class="form-group">
+            <label for="first-name">First Name *</label>
+            <input type="text" id="first-name"
+                name="first_name" required>
+        </div>
+
+        <div class="form-group">
+            <label for="last-name">Last Name *</label>
+            <input type="text" id="last-name"
+                name="last_name" required>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email"
+                name="email" required>
+        </div>
+
+        <div class="form-group">
+            <label for="phone">Phone Number *</label>
+            <input type="tel" id="phone"
+                name="phone" required>
+        </div>
+
+        <div class="form-group">
+            <label for="age">Age *</label>
+            <input type="number" id="age"
+                name="age" min="18" max="35" required
+                placeholder="18-35 years old" required>
+        </div>
+
+        <div class="form-group">
+            <label for="city">City of Residence</label>
+            <input type="text" id="city" name="city">
+        </div>
+
+    </div>
+
+    <!-- Preferred language -->
+    <fieldset class="form-group">
+        <legend>Preferred Language *</legend>
+
+        <div class="radio-options">
+
+            <label>
+                <input type="radio" name="language"
+                    value="english" required>
+                English
+            </label>
+
+            <label>
+                <input type="radio" name="language"
+                    value="spanish">
+                Spanish
+            </label>
+
+            <label>
+                <input type="radio" name="language"
+                    value="both">
+                Both
+            </label>
+
+        </div>
+    </fieldset>
+
+    <!-- Parish information -->
+    <div class="form-group">
+        <label for="parish">Parish you currently attend</label>
+        <input type="text" id="parish" name="parish">
+    </div>
+
+    <!-- How the visitor discovered EPIC -->
+    <div class="form-group">
+        <label for="referral">How did you hear about EPIC?</label>
+
+        <select id="referral" name="referral">
+            <option value="">Select an option</option>
+            <option value="instagram">Instagram</option>
+            <option value="friend">Friend or Family</option>
+            <option value="church">Church Announcement</option>
+            <option value="event">Catholic Event</option>
+            <option value="website">Website</option>
+            <option value="other">Other</option>
+        </select>
+    </div>
+
+    <!-- Personal expectations -->
+    <div class="form-group">
+        <label for="expectations">
+            What are you hoping to find at EPIC?
+        </label>
+
+        <textarea id="expectations" name="expectations"
+            rows="4"></textarea>
+    </div>
+
+    <!-- Contact consent -->
+    <div class="consent-group">
+        <label>
+            <input type="checkbox" name="consent" required>
+            I agree to be contacted by EPIC Young Adults Ministry.
+        </label>
+    </div>
+
+    <!-- Registration button -->
+    <button type="submit" class="btn-primary">
+        Join the EPIC Family
+    </button>
+
+    <p class="privacy-note">
+        Registration is not yet open.
+    </p>
+
+</form>
+        </section>
+
+    </main>
+<!-- Registration page functionality -->
+<script src="registration.js"></script>
+</body>
+
+</html>

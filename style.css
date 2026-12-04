@@ -630,3 +630,744 @@ main {
     line-height: 1.6;
     margin: 8px 0;
 }
+
+/* ========================================
+   MINISTRIES AND LEADERSHIP SECTION
+======================================== */
+
+.ministries-section {
+    background-color: var(--ivory);
+    padding: 80px 24px;
+    text-align: center;
+}
+
+.ministries-section h2 {
+    font-family: Georgia, serif;
+    font-size: 42px;
+    color: var(--charcoal);
+}
+
+.section-heading {
+    margin-bottom: 50px;
+}
+
+.section-heading p {
+    color: var(--gray);
+}
+
+.section-heading .section-label {
+    color: var(--gold);
+}
+
+/* Leadership and committee headings */
+.leadership-section > h3,
+.committees-section > h3 {
+    font-family: Georgia, serif;
+    font-size: 30px;
+    margin-bottom: 35px;
+}
+
+/* Coordinator */
+.coordinator {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 35px;
+}
+
+/* Subcoordinators */
+.subcoordinators {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 50px;
+}
+
+/* Individual team members */
+.team-member {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.team-member h4 {
+    font-size: 17px;
+    margin: 12px 0 5px;
+}
+
+.member-role {
+    color: var(--gold);
+    font-size: 14px;
+    margin: 0;
+}
+
+/* Circular portraits and placeholders */
+.member-portrait {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background-color: #EAE2D5;
+    border: 2px solid var(--light-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.member-portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.member-portrait svg {
+    width: 45%;
+    height: 45%;
+    color: var(--gold);
+}
+
+/* Larger portrait for the coordinator */
+.coordinator .member-portrait {
+    width: 150px;
+    height: 150px;
+}
+
+/* ========================================
+   COMMITTEE CARDS
+======================================== */
+
+.committees-section {
+    max-width: 1400px;
+    margin: 60px auto 0;
+    padding-top: 45px;
+    border-top: 1px solid var(--light-gold);
+}
+
+/* Three-column committee layout */
+.committees-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    align-items: start;
+}
+
+/* Individual committee card */
+.committee-card {
+    background-color: var(--white);
+    border: 1px solid #E5DCCB;
+    padding: 40px 25px;
+    border-radius: 8px;
+}
+
+.committee-heading svg {
+    width: 32px;
+    height: 32px;
+    color: var(--gold);
+}
+
+.committee-heading h3 {
+    font-family: Georgia, serif;
+    font-size: 28px;
+    margin: 15px 0;
+}
+
+.committee-heading p {
+    color: var(--gray);
+    max-width: 600px;
+    margin: 0 auto 30px;
+    line-height: 1.7;
+}
+
+/* Support multiple committee directors */
+.committee-director {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.committee-director .member-portrait {
+    width: 100px;
+    height: 100px;
+}
+
+/* Committee servers */
+.committee-servers {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 35px;
+}
+
+.committee-servers:not(:empty) {
+    border-top: 1px solid #E5DCCB;
+    margin-top: 30px;
+    padding-top: 30px;
+}
+
+.committee-servers .member-portrait {
+    width: 85px;
+    height: 85px;
+}
+
+.committee-servers h4 {
+    font-size: 15px;
+}
+
+/* Scripture quote */
+.ministries-quote {
+    margin-top: 60px;
+    color: var(--gold);
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 22px;
+}
+
+.ministries-quote span {
+    font-size: 15px;
+}
+
+/* Mobile responsive layout */
+@media (max-width: 600px) {
+
+    .ministries-section {
+        padding: 50px 16px;
+    }
+
+    .ministries-section h2 {
+        font-size: 32px;
+    }
+
+    .subcoordinators {
+        gap: 25px;
+    }
+
+    .committee-card {
+        padding: 30px 15px;
+    }
+
+    .committee-servers {
+        gap: 20px;
+    }
+}
+
+/* Horizontal leadership arrangement */
+.leadership-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: end;
+    column-gap: 40px;
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+/* Leadership heading spans all three columns */
+.leadership-section > h3 {
+    grid-column: 1 / -1;
+}
+
+/* Coordinator occupies the center column */
+.coordinator {
+    grid-column: 2;
+    grid-row: 2;
+    margin-bottom: 0;
+}
+
+/* Allow subcoordinators to occupy individual columns */
+.subcoordinators {
+    display: contents;
+}
+
+/* Left subcoordinator */
+.subcoordinators .team-member:first-child {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+/* Right subcoordinator */
+.subcoordinators .team-member:last-child {
+    grid-column: 3;
+    grid-row: 2;
+}
+
+/* Responsive leadership layout for mobile */
+@media (max-width: 600px) {
+
+    .leadership-section {
+        grid-template-columns: 1fr 1fr;
+        column-gap: 15px;
+        row-gap: 25px;
+    }
+
+    .coordinator {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+
+    .subcoordinators .team-member:first-child {
+        grid-column: 1;
+        grid-row: 3;
+    }
+
+    .subcoordinators .team-member:last-child {
+        grid-column: 2;
+        grid-row: 3;
+    }
+}
+/* Tablet committee layout */
+@media (max-width: 1024px) {
+    .committees-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Mobile committee layout */
+@media (max-width: 600px) {
+    .committees-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* Hide the servers section when no servers exist */
+.committee-servers:not(:has(.team-member)) {
+    display: none;
+}
+
+/* ========================================
+   CONTACT AND CONNECT SECTION
+======================================== */
+
+.contact-section {
+    background-color: #F2EDE4;
+    padding: 80px 24px;
+    text-align: center;
+}
+
+/* Section introduction */
+.contact-section h2 {
+    font-family: Georgia, serif;
+    font-size: 42px;
+    color: var(--charcoal);
+}
+
+.contact-section .section-heading p {
+    max-width: 650px;
+    margin: 15px auto;
+    line-height: 1.7;
+}
+
+/* Contact cards arranged in two columns */
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    max-width: 1000px;
+    margin: 40px auto;
+}
+
+/* Individual contact cards */
+.contact-card {
+    background-color: var(--white);
+    border: 1px solid #E5DCCB;
+    border-radius: 8px;
+    padding: 35px 20px;
+}
+
+/* Contact icons */
+.contact-card svg {
+    width: 36px;
+    height: 36px;
+    color: var(--gold);
+}
+
+.contact-card h3 {
+    font-family: Georgia, serif;
+    font-size: 26px;
+    margin: 18px 0;
+}
+
+.contact-card p {
+    color: var(--gray);
+    line-height: 1.6;
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
+
+/* Contact links */
+.contact-card a {
+    display: inline-block;
+    color: var(--gold);
+    font-weight: bold;
+    text-decoration: none;
+    margin-top: 15px;
+}
+
+.contact-card a:hover {
+    text-decoration: underline;
+}
+
+/* Invitation to join EPIC */
+.contact-cta {
+    background-color: var(--charcoal);
+    max-width: 1000px;
+    margin: 50px auto 0;
+    padding: 50px 25px;
+    border-radius: 8px;
+}
+
+.contact-cta h3 {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    color: var(--light-gold);
+    margin: 0 0 20px;
+}
+
+.contact-cta p {
+    color: var(--ivory);
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.contact-cta .btn-primary {
+    display: inline-block;
+}
+
+/* Mobile contact layout */
+@media (max-width: 600px) {
+
+    .contact-section {
+        padding: 50px 16px;
+    }
+
+    .contact-section h2 {
+        font-size: 32px;
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-cta h3 {
+        font-size: 26px;
+    }
+}
+
+/* ========================================
+   WEBSITE FOOTER
+======================================== */
+
+.site-footer {
+    background-color: var(--charcoal);
+    color: var(--ivory);
+    padding: 60px 6% 25px;
+}
+
+/* Three-column footer layout */
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1.5fr;
+    gap: 50px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Footer headings */
+.site-footer h3 {
+    font-family: Georgia, serif;
+    color: var(--light-gold);
+    font-size: 22px;
+}
+
+/* Footer logo */
+.footer-brand img {
+    width: 85px;
+    height: auto;
+}
+
+.footer-brand h3 {
+    font-size: 30px;
+    letter-spacing: 4px;
+    margin: 10px 0;
+}
+
+/* Footer text */
+.site-footer p {
+    color: #CCCCCC;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.footer-brand .footer-motto {
+    color: var(--light-gold);
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 17px;
+}
+
+/* Quick navigation links */
+.footer-links a {
+    display: block;
+    color: #CCCCCC;
+    text-decoration: none;
+    margin-bottom: 14px;
+    font-size: 14px;
+}
+
+.footer-links a:hover {
+    color: var(--light-gold);
+}
+
+/* Contact information and icons */
+.footer-contact p {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer-contact svg {
+    width: 18px;
+    height: 18px;
+    color: var(--light-gold);
+    flex-shrink: 0;
+}
+
+/* Social media icons */
+.footer-social {
+    display: flex;
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.footer-social svg {
+    width: 25px;
+    height: 25px;
+}
+
+.footer-social a:hover svg {
+    color: var(--white);
+}
+
+/* Copyright and dedication */
+.footer-bottom {
+    border-top: 1px solid #444444;
+    margin-top: 40px;
+    padding-top: 20px;
+    text-align: center;
+}
+
+.footer-bottom .footer-dedication {
+    color: var(--light-gold);
+    font-family: Georgia, serif;
+    font-style: italic;
+}
+
+/* Mobile footer layout */
+@media (max-width: 768px) {
+    .footer-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 25px;
+    }
+
+    .footer-contact p,
+    .footer-social {
+        justify-content: center;
+    }
+}
+
+/* ========================================
+   NEW MEMBER REGISTRATION PAGE
+======================================== */
+
+/* Registration page header */
+.registration-header {
+    background-color: var(--charcoal);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 6%;
+}
+
+.registration-header img {
+    width: 75px;
+    height: auto;
+}
+
+/* Back to homepage link */
+.back-home {
+    color: var(--light-gold);
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.back-home:hover {
+    color: var(--white);
+}
+
+/* Registration page background */
+.registration-section {
+    background-color: var(--ivory);
+    padding: 60px 20px;
+    min-height: 100vh;
+}
+
+.registration-section .section-heading {
+    text-align: center;
+}
+
+.registration-section h1 {
+    font-family: Georgia, serif;
+    font-size: 42px;
+    color: var(--charcoal);
+}
+
+/* Main registration form */
+.registration-form {
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 40px;
+    background-color: var(--white);
+    border: 1px solid #E5DCCB;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+.registration-form h2 {
+    font-family: Georgia, serif;
+    color: var(--charcoal);
+    font-size: 28px;
+    margin-top: 0;
+}
+
+.registration-form p {
+    color: var(--gray);
+}
+
+.required-note {
+    font-size: 13px;
+}
+
+/* Two-column personal information layout */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 25px;
+}
+
+/* Individual form fields */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 22px;
+}
+
+.form-group label,
+.form-group legend {
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--charcoal);
+}
+
+/* Text fields, dropdowns and text areas */
+.form-group input:not([type="radio"]),
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #D8D0C3;
+    border-radius: 5px;
+    background-color: #FDFCF9;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+/* Highlight the selected field */
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: 2px solid var(--light-gold);
+    border-color: var(--gold);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+/* Preferred language options */
+.registration-form fieldset {
+    border: none;
+    padding: 0;
+    min-width: 0;
+}
+
+.radio-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 12px;
+}
+
+.radio-options label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: normal;
+}
+
+/* Gold radio buttons and checkboxes */
+.registration-form input[type="radio"],
+.registration-form input[type="checkbox"] {
+    accent-color: var(--gold);
+}
+
+/* Contact consent */
+.consent-group {
+    margin: 25px 0;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Registration button */
+.registration-form button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    font-size: 16px;
+    border-radius: 5px;
+}
+
+/* Temporarily disabled submission button */
+.registration-form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.privacy-note {
+    text-align: center;
+    font-size: 13px;
+}
+
+/* Mobile registration layout */
+@media (max-width: 600px) {
+
+    .registration-section {
+        padding: 40px 15px;
+    }
+
+    .registration-section h1 {
+        font-size: 32px;
+    }
+
+    .registration-form {
+        padding: 25px 20px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .radio-options {
+        gap: 15px;
+    }
+}
