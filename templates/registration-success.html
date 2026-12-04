@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Registration Successful | EPIC</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Registration confirmation -->
+    <main class="success-section">
+
+        <div class="success-card">
+
+            <img class="success-logo"
+                 src="{{ url_for('static', filename='assets/images/epic-logo-transparent.png') }}"
+                 alt="EPIC Logo">
+
+            <div class="success-icon">
+                <i data-lucide="check-circle"></i>
+            </div>
+
+            <p class="section-label">Your Journey Starts Here</p>
+
+            <h1>Welcome to the EPIC Family!</h1>
+
+            <div class="gold-divider"></div>
+
+            <p>
+                Thank you for registering with EPIC Young Adults Ministry.
+                We are excited to accompany you on your journey of faith.
+            </p>
+
+            <p>
+                Your registration has been received and is pending review.
+            </p>
+
+            <blockquote>
+                "With God all things are possible."
+                <span>Matthew 19:26</span>
+            </blockquote>
+
+            <a href="{{ url_for('home') }}" class="btn-primary">
+                Return to Homepage
+            </a>
+
+        </div>
+
+    </main>
+
+    <!-- Lucide icons -->
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+    <script>
+        lucide.createIcons();
+    </script>
+
+</body>
+</html>

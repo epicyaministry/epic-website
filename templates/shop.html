@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EPIC Shop | EPIC Young Adults</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <!-- Shop navigation -->
+    <header class="shop-header">
+
+        <a href="{{ url_for('home') }}">
+            <img src="{{ url_for('static', filename='assets/images/epic-logo-transparent.png') }}"
+                 alt="EPIC Logo"
+                 class="shop-logo">
+        </a>
+
+        <a href="{{ url_for('home') }}" class="shop-back">
+            <i data-lucide="arrow-left"></i>
+            Back to Home
+        </a>
+
+    </header>
+
+    <!-- Shop introduction -->
+    <section class="shop-hero">
+
+        <p class="section-label">Wear Your Faith</p>
+
+        <h1>The EPIC Shop</h1>
+
+        <div class="gold-divider"></div>
+
+        <p>
+            More than merchandise. A reminder that
+            everything is possible in Christ.
+        </p>
+
+    </section>
+
+    <!-- Merchandise catalog -->
+    <section class="shop-catalog">
+
+        <div class="section-heading">
+
+            <p class="section-label">Made for the Mission</p>
+
+            <h2>Explore Our Collection</h2>
+
+            <div class="gold-divider"></div>
+
+        </div>
+<!-- Merchandise category filters -->
+<div class="shop-filters">
+
+    <button class="filter-btn active" data-category="All Products">
+        All Products
+    </button>
+
+    <button class="filter-btn" data-category="Apparel">
+        Apparel
+    </button>
+
+    <button class="filter-btn" data-category="Accessories">
+        Accessories
+    </button>
+
+    <button class="filter-btn" data-category="Collections">
+        Collections
+    </button>
+
+</div>
+        <!-- Products will be loaded here -->
+        <div id="products-grid" class="products-grid"></div>
+
+    </section>
+
+    <!-- Shop footer -->
+    <footer class="shop-footer">
+
+        <p>Wear your faith. Share His love.</p>
+
+        <p>Everything’s Possible In Christ.</p>
+
+    </footer>
+
+    <!-- Lucide icons -->
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+    <script>
+        lucide.createIcons();
+    </script>
+<!-- EPIC merchandise data -->
+<script src="{{ url_for('static', filename='products.js') }}"></script>
+<!-- Shop functionality -->
+<script src="{{ url_for('static', filename='shop.js') }}"></script>
+</body>
+
+</html>

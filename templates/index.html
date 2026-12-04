@@ -5,15 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!--This is also the title of the tab on your browser-->
     <title>EPIC Young Adult Ministry</title>
-    <link rel="stylesheet" href="style.css?v=8">
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
 <header>
     <nav>
         <!-- Logo -->
         <a href="index.html" class="brand">
-            <img src="assets/images/epic-logo-transparent.png"
-                alt="EPIC Young Adult Ministry Logo">
+            <img src="{{ url_for('static', filename='assets/images/epic-logo-transparent.png') }}"
+     alt="EPIC Young Adult Ministry Logo">
             <span>EPIC</span>
         </a>
 
@@ -25,14 +26,37 @@
             ☰
         </button>
         
-        <ul id="nav-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="#about">About Us</a></li>
-            <li><a href="#events">Events</a></li>
-            <li><a href="#gallery">Gallery</a></li>
-            <li><a href="#ministries">Ministries</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
+        <!-- Bilingual navigation links -->
+<ul id="nav-links">
+    <li><a href="index.html" data-i18n="navHome">Home</a></li>
+    <li><a href="#about" data-i18n="navAbout">About Us</a></li>
+    <li><a href="#events" data-i18n="navEvents">Events</a></li>
+    <li><a href="#gallery" data-i18n="navGallery">Gallery</a></li>
+    <li><a href="#ministries" data-i18n="navMinistries">Ministries</a></li>
+    <li><a href="#contact" data-i18n="navContact">Contact</a></li>
+    <!-- EPIC merchandise navigation -->
+<a href="{{ url_for('shop') }}" class="nav-shop">
+    <i data-lucide="shopping-bag"></i>
+    Shop
+    
+</a>
+</ul>
+    <!-- Website language selector -->
+<div class="language-switcher">
+
+    <i data-lucide="globe"></i>
+
+    <button type="button" class="language-btn active"
+        data-lang="en" aria-pressed="true">
+        EN
+    </button>
+
+    <button type="button" class="language-btn"
+        data-lang="es" aria-pressed="false">
+        ES
+    </button>
+
+</div>
     </nav>
 </header>
     <main>
@@ -161,6 +185,77 @@
         </div>
     </div>
 </section>
+<!-- Gospel of the Week Section -->
+<section id="gospel" class="gospel-section">
+
+    <!-- Section introduction -->
+    <div class="section-heading">
+
+        <i data-lucide="book-open" class="gospel-icon"></i>
+
+        <p class="section-label">Nourished by the Word</p>
+
+        <h2>Gospel of the Week</h2>
+
+        <div class="gold-divider"></div>
+
+        <p>Encounter Christ through His living Word.</p>
+
+    </div>
+
+    <!-- Weekly Gospel content -->
+    <article class="gospel-card">
+
+        <p id="gospel-season" class="gospel-season"></p>
+
+        <h3 id="gospel-reference"></h3>
+
+        <blockquote id="gospel-verse"></blockquote>
+
+        <!-- Bible translation attribution -->
+<p id="gospel-translation" class="gospel-translation"></p>
+
+        <div class="gospel-divider"></div>
+
+        <!-- Weekly reflection -->
+
+<!-- Optional weekly reflection -->
+<div id="gospel-reflection-section" hidden>
+
+    <h3>A Moment of Reflection</h3>
+
+    <p id="gospel-reflection"></p>
+
+</div>
+        <!-- Meditation question -->
+        <div class="gospel-meditation">
+
+            <h4>Reflect This Week</h4>
+
+            <p id="gospel-question"></p>
+
+        </div>
+
+        <!-- Complete Gospel reading -->
+        <a id="gospel-link"
+           class="gospel-button"
+           target="_blank"
+           rel="noopener noreferrer">
+
+            Read the Full Gospel
+            <i data-lucide="arrow-right"></i>
+
+        </a>
+
+    </article>
+
+    <p class="gospel-footer">
+        “Your word is a lamp for my feet,
+        a light for my path.” — Psalm 119:105
+    </p>
+
+</section>
+
 <!-- Ministries and Leadership Section -->
 <section id="ministries" class="ministries-section">
 
@@ -284,8 +379,8 @@
 
         <!-- EPIC identity -->
         <div class="footer-brand">
-            <img src="assets/images/epic-logo-transparent.png"
-                alt="EPIC Logo">
+            <img src="{{ url_for('static', filename='assets/images/epic-logo-transparent.png') }}"
+     alt="EPIC Young Adult Ministry Logo">
 
             <h3>EPIC</h3>
 
@@ -356,19 +451,20 @@
 </footer>
 
     <!-- Lucide icon library -->
-    <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 
+<!-- Centralized event data -->
+<script src="{{ url_for('static', filename='events.js') }}"></script>
 
-    <!-- Centralized event data -->
-    <script src="events.js"></script>
+<!-- Ministry data -->
+<script src="{{ url_for('static', filename='ministries.js') }}"></script>
 
+<!-- Website translations -->
+<script src="{{ url_for('static', filename='translations.js') }}"></script>
 
-    <!-- Loads ministry data -->
-    <script src="ministries.js"></script>
-
-
-    <!-- Website functionality -->
-    <script src="script.js?v=6"></script>
-    
+<!-- Website functionality -->
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+    <!-- Weekly Gospel functionality -->
+<script src="{{ url_for('static', filename='gospel.js') }}"></script>
 </body>
 </html>

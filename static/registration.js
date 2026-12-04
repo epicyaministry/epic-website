@@ -1,5 +1,5 @@
 // Locate the registration form
-const registrationForm = document.getElementById("registration-form");
+/* const registrationForm = document.getElementById("registration-form");
 
 // Listen for a form submission
 registrationForm.addEventListener("submit", function(event) {
@@ -11,3 +11,4 @@ registrationForm.addEventListener("submit", function(event) {
     alert("Validation successful! Registration is not yet open.");
 
 });
+*/

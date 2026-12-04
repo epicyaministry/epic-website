@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Registration | EPIC</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Registration error page -->
+    <main class="success-section">
+
+        <div class="success-card">
+
+            <img class="success-logo"
+                 src="{{ url_for('static', filename='assets/images/epic-logo-transparent.png') }}"
+                 alt="EPIC Logo">
+
+            <div class="error-icon">
+                <i data-lucide="circle-alert"></i>
+            </div>
+
+            <h1>Let's Try Again</h1>
+
+            <div class="gold-divider"></div>
+
+            <!-- Error message provided by Flask -->
+            <p>{{ error_message }}</p>
+
+            <a href="{{ url_for('join') }}" class="btn-primary">
+                Return to Registration
+            </a>
+
+            <p>
+                Need assistance?
+                <a href="mailto:epicyaministry@gmail.com">
+                    Contact Us
+                </a>
+            </p>
+
+        </div>
+
+    </main>
+
+    <!-- Lucide icons -->
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+    <script>
+        lucide.createIcons();
+    </script>
+
+</body>
+</html>

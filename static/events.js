@@ -9,8 +9,8 @@ const events = [
         date: "2026-12-10",
         time: "7:00 PM Mass, Meeting to Follow",
         location: "St. Anthony of Padua, Passaic",
-        image: "assets/images/thursday-gathering.png",
-        description: "Join us for an evening of faith, formation and fellowship.",
+        image: "/static/assets/images/thursday-gathering.png",
+        description: "Join us for as we attend Mass and gather as a family to eat together6.",
         link: "https://www.instagram.com/epicyoungadultgroup/"
     },
     {
@@ -22,7 +22,7 @@ const events = [
         date: "2026-12-12",
         time: "7:00 PM Mass with Bishop Kevin J. Sweeny",
         location: "St. Anthony of Padua, Passaic",
-        image: "assets/images/guadalupe.png",
+        image: "/static/assets/images/guadalupe.png",
         description: "Accompany us as we celebrate the Feast of Our Lady of Guadalupe with a special Mass and fellowship.",
         link: "https://www.instagram.com/epicyoungadultgroup/"
     },
@@ -35,7 +35,7 @@ const events = [
         date: "2026-12-25",
         time: "Mass: 10:00 AM (EN), 11:30 AM (SP), 1:00 PM (SP)",
         location: "St. Anthony of Padua, Passaic",
-        image: "assets/images/guadalupe.png",
+        image: "/static/assets/images/guadalupe.png",
         description: "Join us as we celebrate the Nativity of Our Lord Jesus Christ.",
         link: "https://www.instagram.com/epicyoungadultgroup/"
     },
@@ -48,7 +48,7 @@ const events = [
         date: "2026-12-31",
         time: "6:00 PM Mass (Bilingual)",
         location: "St. Anthony of Padua, Passaic",
-        image: "assets/images/guadalupe.png",
+        image: "/static/assets/images/guadalupe.png",
         description: "Join us as we welcome the year in the presence of the Lord.",
         link: "https://www.instagram.com/epicyoungadultgroup/"
     },
@@ -60,9 +60,9 @@ const events = [
         recurring: false,
         date: "2026-12-06",
         time: "7:00 PM - 11:00 PM",
-        location: "La Neve Banquet Hall, Haledon",
-        image: "assets/images/guadalupe.png",
-        description: "Join us as we celebrate the Nativity of Our Lord Jesus Christ.",
+        location: "La Neve's Banquet Hall, Haledon",
+        image: "/static/assets/images/guadalupe.png",
+        description: "Join our parish community for a night of celebration, food, and fellowship as we come together to celebrate the joy of the Christmas season.",
         link: "https://www.instagram.com/epicyoungadultgroup/"
     },
     {
@@ -74,8 +74,8 @@ const events = [
         date: "2026-12-08",
         time: "Mass: 8:00 AM (SP), 12:05 PM (Bilingual), 5:30 PM (EN), 7:00 PM (SP)",
         location: "St. Anthony of Padua, Passaic",
-        image: "assets/images/guadalupe.png",
-        description: "Join us as we celebrate the Nativity of Our Lord Jesus Christ.",
+        image: "/static/assets/images/guadalupe.png",
+        description: "Join us as to celebrate the Solemnity of the Immaculate Conception of the Blessed Virgin Mary.",
         link: "https://www.instagram.com/epicyoungadultgroup/"
     },
     {
@@ -87,8 +87,8 @@ const events = [
         date: "2026-12-09",
         time: "Mass: 7:00 PM (SP)",
         location: "St. Anthony of Padua, Passaic",
-        image: "assets/images/guadalupe.png",
-        description: "Join us as we celebrate the Nativity of Our Lord Jesus Christ.",
+        image: "/static/assets/images/guadalupe.png",
+        description: "Join us as we celebrate the Feast of St. Juan Diego.",
         link: "https://www.instagram.com/epicyoungadultgroup/"
     },
     {
@@ -100,8 +100,8 @@ const events = [
         date: "2026-12-11",
         time: "8:00 PM Mass followed by the parish choirs and the mañanitas to the Blessed Virgin Mary.",
         location: "St. Anthony of Padua, Passaic",
-        image: "assets/images/guadalupe.png",
-        description: "Join us as we celebrate the Nativity of Our Lord Jesus Christ.",
+        image: "/static/assets/images/guadalupe.png",
+        description: "Join us as we celebrate the Feast of Our Lady of Guadalupe starting the evening before.",
         link: "https://www.instagram.com/epicyoungadultgroup/"
     },
     {
@@ -113,8 +113,8 @@ const events = [
         date: "2026-12-24",
         time: "Mass: 5:00 PM (EN), 7:00 PM (SP)",
         location: "St. Anthony of Padua, Passaic",
-        image: "assets/images/guadalupe.png",
-        description: "Join us as we celebrate the Nativity of Our Lord Jesus Christ.",
+        image: "/static/assets/images/guadalupe.png",
+        description: "Join us as we prepare together for the Nativity of Our Lord Jesus Christ.",
         link: "https://www.instagram.com/epicyoungadultgroup/"
     },
     {
@@ -126,24 +126,24 @@ const events = [
         date: "2026-12-27",
         time: "Mass: 8:00 AM (SP), 9:30 AM (SP), 11:30 AM (EN), 1:00 PM (SP), 5:00 PM (SP)",
         location: "St. Anthony of Padua, Passaic",
-        image: "assets/images/guadalupe.png",
-        description: "Join us as we celebrate the Nativity of Our Lord Jesus Christ.",
+        image: "",
+        description: "Join us as we celebrate the Solemnity of the Holy Family.",
         link: "https://www.instagram.com/epicyoungadultgroup/"
     },
     {
-    id: 11,
-    featured: false,
-    title: "Posadas & Simbang Gabi",
-    category: "",
-    recurring: true,
-    frequency: "daily",
-    startDate: "2026-12-15",
-    endDate: "2026-12-23",
-    exceptions: ["2026-12-17"],
-    time: "7:00 PM Mass followed by fellowship and refreshments.",
-    location: "St. Anthony of Padua, Passaic",
-    description: "Prepare our hearts for the birth of Christ.",
-    link: "https://www.instagram.com/epicyoungadultgroup/"
+        id: 11,
+        featured: false,
+        title: "Posada & Simbang Gabi",
+        category: "",
+        recurring: true,
+        frequency: "daily",
+        startDate: "2026-12-15",
+        endDate: "2026-12-23",
+        exceptions: ["2026-12-17"],
+        time: "7:00 PM Mass followed by fellowship and refreshments.",
+        location: "St. Anthony of Padua, Passaic",
+        description: "Prepare our hearts for the birth of Christ.",
+        link: "https://www.instagram.com/epicyoungadultgroup/"
     },
     {
         id: 12,
@@ -154,7 +154,7 @@ const events = [
         date: "2026-12-17",
         time: "7:00 PM Mass followed by fellowship and refreshments.",
         location: "St. Anthony of Padua, Passaic",
-        image: "assets/images/guadalupe.png",
+        image: "",
         description: "Join us as we celebrate the Nativity of Our Lord Jesus Christ.",
         link: "https://www.instagram.com/epicyoungadultgroup/"
     }

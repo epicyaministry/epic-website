@@ -8,7 +8,8 @@
     <title>Join Our Community | EPIC Young Adults</title>
 
     <!-- Connect to our existing stylesheet -->
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
@@ -17,8 +18,8 @@
     <header class="registration-header">
 
         <a href="index.html">
-            <img src="assets/images/epic-logo-transparent.png"
-                alt="EPIC Logo">
+            <img src="{{ url_for('static', filename='assets/images/epic-logo-transparent.png') }}"
+     alt="EPIC Young Adult Ministry Logo">
         </a>
 
         <a href="index.html" class="back-home">
@@ -46,7 +47,11 @@
 
             <!-- Registration form will go here -->
             <!-- New member registration form -->
-<form id="registration-form" class="registration-form">
+<!-- Send registration information to Flask -->
+<form id="registration-form"
+      class="registration-form"
+      method="POST"
+      action="{{ url_for('register') }}">
 
     <h2>Tell Us About Yourself</h2>
     <p>We look forward to getting to know you!</p>
@@ -163,6 +168,9 @@
     <button type="submit" class="btn-primary">
         Join the EPIC Family
     </button>
+    <!--
+<script src="{{ url_for('static', filename='registration.js') }}"></script>
+-->
 
     <p class="privacy-note">
         Registration is not yet open.
@@ -172,8 +180,8 @@
         </section>
 
     </main>
-<!-- Registration page functionality -->
-<script src="registration.js"></script>
+<!-- Registration functionality -->
+<script src="{{ url_for('static', filename='registration.js') }}"></script>
 </body>
 
 </html>

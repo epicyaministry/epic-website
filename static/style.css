@@ -1371,3 +1371,701 @@ main {
         gap: 15px;
     }
 }
+/* ========================================
+   LANGUAGE SELECTOR
+======================================== */
+
+.language-switcher {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    border: 1px solid var(--light-gold);
+    border-radius: 5px;
+    padding: 5px;
+}
+
+/* Globe icon */
+.language-switcher svg {
+    width: 18px;
+    height: 18px;
+    color: var(--light-gold);
+    margin: 0 5px;
+}
+
+/* Individual language buttons */
+.language-btn {
+    background: transparent;
+    color: var(--white);
+    border: none;
+    padding: 7px 10px;
+    border-radius: 3px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Currently selected language */
+.language-btn.active {
+    background-color: var(--light-gold);
+    color: var(--charcoal);
+}
+
+/* Hover effect */
+.language-btn:hover:not(.active) {
+    color: var(--light-gold);
+}
+
+/* REGISTRATION CONFIRMATION PAGE */
+
+.success-section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--ivory);
+    padding: 40px 20px;
+}
+
+.success-card {
+    background: var(--white);
+    max-width: 650px;
+    width: 100%;
+    padding: 45px 30px;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+}
+
+.success-logo {
+    width: 100px;
+    margin-bottom: 25px;
+}
+
+.success-icon svg {
+    width: 65px;
+    height: 65px;
+    color: var(--gold);
+    margin-bottom: 20px;
+}
+
+.success-card h1 {
+    font-family: Georgia, serif;
+    color: var(--charcoal);
+    font-size: 36px;
+}
+
+.success-card p {
+    line-height: 1.8;
+    margin: 20px 0;
+}
+
+.success-card blockquote {
+    color: var(--gold);
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 21px;
+    margin: 30px 0;
+}
+
+.success-card blockquote span {
+    display: block;
+    font-size: 14px;
+    margin-top: 10px;
+}
+/* REGISTRATION ERROR PAGE */
+
+.error-icon svg {
+    width: 65px;
+    height: 65px;
+    color: #B45309;
+    margin-bottom: 20px;
+}
+
+/* REFINED REGISTRATION RESPONSE PAGES */
+
+.success-section {
+    box-sizing: border-box;
+    padding: 30px 20px;
+}
+
+.success-card {
+    box-sizing: border-box;
+    max-width: 650px;
+    padding: 35px 40px;
+    border: 1px solid #E5DCCB;
+    border-radius: 12px;
+}
+
+.success-logo {
+    width: 90px;
+    margin-bottom: 15px;
+}
+
+.success-icon svg,
+.error-icon svg {
+    width: 55px;
+    height: 55px;
+    margin-bottom: 10px;
+}
+
+.success-card h1 {
+    font-size: 34px;
+    margin: 15px 0;
+}
+
+.success-card p {
+    color: var(--gray);
+    font-size: 16px;
+    line-height: 1.7;
+    margin: 20px 0;
+}
+
+.success-card .btn-primary {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--white);
+    border-radius: 5px;
+    padding: 14px 25px;
+    text-decoration: none;
+}
+
+.success-card .btn-primary:hover {
+    background: var(--charcoal);
+    color: var(--white);
+}
+
+.success-card p a {
+    color: var(--gold);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.success-card p a:hover {
+    text-decoration: underline;
+}
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+    .success-card {
+        padding: 25px 20px;
+    }
+
+    .success-card h1 {
+        font-size: 28px;
+    }
+}
+/* GOSPEL OF THE WEEK */
+
+.gospel-section {
+    background: var(--ivory);
+    padding: 80px 20px;
+}
+
+.gospel-icon {
+    width: 45px;
+    height: 45px;
+    color: var(--gold);
+    margin-bottom: 15px;
+}
+
+.gospel-card {
+    max-width: 850px;
+    margin: 40px auto 0;
+    padding: 45px;
+    background: var(--white);
+    border: 1px solid #E5DCCB;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+}
+
+.gospel-season {
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 12px;
+    color: var(--gray);
+}
+
+#gospel-reference {
+    text-align: center;
+    color: var(--gold);
+    font-size: 23px;
+    margin: 20px 0;
+}
+
+#gospel-verse {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-style: italic;
+    line-height: 1.5;
+    text-align: center;
+    color: var(--charcoal);
+    margin: 25px 0;
+}
+
+.gospel-divider {
+    height: 1px;
+    background: #E5DCCB;
+    margin: 30px 0;
+}
+
+.gospel-card h3 {
+    font-family: Georgia, serif;
+}
+
+#gospel-reflection {
+    color: var(--gray);
+    line-height: 1.9;
+    margin: 15px 0 25px;
+}
+
+.gospel-meditation {
+    background: var(--ivory);
+    border-left: 3px solid var(--gold);
+    padding: 20px;
+    margin: 25px 0;
+    border-radius: 5px;
+}
+
+.gospel-meditation h4 {
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.gospel-meditation p {
+    font-family: Georgia, serif;
+    font-style: italic;
+    line-height: 1.7;
+}
+
+.gospel-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: fit-content;
+    margin: 30px auto 0;
+    padding: 12px 22px;
+    border: 1px solid var(--gold);
+    border-radius: 5px;
+    color: var(--gold);
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.gospel-button:hover {
+    background: var(--gold);
+    color: var(--white);
+}
+
+.gospel-button svg {
+    width: 18px;
+    height: 18px;
+}
+
+.gospel-footer {
+    text-align: center;
+    font-family: Georgia, serif;
+    font-style: italic;
+    color: var(--gold);
+    margin-top: 30px;
+}
+
+/* Mobile Gospel section */
+@media (max-width: 600px) {
+
+    .gospel-section {
+        padding: 50px 15px;
+    }
+
+    .gospel-card {
+        padding: 25px 20px;
+    }
+
+    #gospel-verse {
+        font-size: 22px;
+    }
+}
+/* Gospel section heading refinement */
+
+.gospel-section .section-heading {
+    text-align: center;
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.gospel-section .section-heading h2 {
+    font-family: Georgia, serif;
+    font-size: 42px;
+    color: var(--charcoal);
+    margin: 15px 0;
+}
+
+.gospel-section .section-heading p {
+    line-height: 1.6;
+}
+
+.gospel-section .gospel-icon {
+    display: block;
+    margin: 0 auto 20px;
+}
+
+.gospel-section .gold-divider {
+    margin: 20px auto;
+}
+
+/* Mobile heading adjustment */
+
+@media (max-width: 600px) {
+    .gospel-section .section-heading h2 {
+        font-size: 32px;
+    }
+}
+
+/* Bible translation attribution */
+
+.gospel-translation {
+    text-align: center;
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: var(--gray);
+    margin-top: -10px;
+    margin-bottom: 25px;
+}
+
+/* Hide unpublished Gospel reflections */
+
+.gospel-section [hidden] {
+    display: none !important;
+}
+
+/* ========================================
+   EPIC MERCHANDISE SHOP
+======================================== */
+
+/* Shop navigation */
+
+.shop-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--charcoal);
+    padding: 15px 6%;
+}
+
+.shop-logo {
+    width: 85px;
+}
+
+.shop-back {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--white);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.shop-back:hover {
+    color: var(--light-gold);
+}
+
+/* Shop introduction */
+
+.shop-hero {
+    background: var(--ivory);
+    text-align: center;
+    padding: 90px 20px;
+}
+
+.shop-hero h1 {
+    font-family: Georgia, serif;
+    font-size: 56px;
+    color: var(--charcoal);
+    margin: 15px 0;
+}
+
+.shop-hero .gold-divider {
+    margin: 25px auto;
+}
+
+.shop-hero p {
+    line-height: 1.8;
+}
+
+/* Merchandise catalog */
+
+.shop-catalog {
+    background: var(--white);
+    padding: 70px 20px;
+    min-height: 350px;
+}
+
+.shop-catalog .section-heading {
+    text-align: center;
+}
+
+.shop-catalog h2 {
+    font-family: Georgia, serif;
+    font-size: 36px;
+}
+
+.shop-catalog .gold-divider {
+    margin: 20px auto;
+}
+
+/* Product layout */
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 1200px;
+    margin: 40px auto;
+}
+
+/* Shop footer */
+
+.shop-footer {
+    background: var(--charcoal);
+    color: var(--light-gold);
+    text-align: center;
+    padding: 35px 20px;
+    line-height: 1.8;
+}
+
+/* Main navigation Shop tab */
+
+.nav-shop {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.nav-shop svg {
+    width: 17px;
+    height: 17px;
+}
+
+/* Mobile shop layout */
+
+@media (max-width: 768px) {
+
+    .shop-hero h1 {
+        font-size: 40px;
+    }
+
+    .shop-hero {
+        padding: 60px 20px;
+    }
+
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .products-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Compact EPIC Shop layout */
+
+.shop-header {
+    padding: 10px 6%;
+}
+
+.shop-logo {
+    width: 65px;
+}
+
+.shop-hero {
+    padding: 30px 20px;
+}
+
+.shop-hero h1 {
+    font-size: 36px;
+    margin: 8px 0;
+}
+
+.shop-hero .gold-divider {
+    margin: 12px auto;
+}
+
+.shop-hero p {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.shop-catalog {
+    padding: 30px 20px;
+}
+
+.shop-catalog h2 {
+    font-size: 26px;
+}
+
+.shop-catalog .gold-divider {
+    margin: 12px auto;
+}
+
+.products-grid {
+    margin: 25px auto;
+    gap: 20px;
+}
+
+.shop-footer {
+    padding: 20px;
+    font-size: 13px;
+}
+
+/* Compact mobile layout */
+
+@media (max-width: 768px) {
+
+    .shop-hero h1 {
+        font-size: 30px;
+    }
+
+    .shop-hero {
+        padding: 25px 15px;
+    }
+
+    .products-grid {
+        gap: 12px;
+    }
+}
+
+/* ========================================
+   SHOP FILTERS AND PRODUCT CARDS
+======================================== */
+
+/* Category filters */
+
+.shop-filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 25px 0;
+}
+
+.filter-btn {
+    background: var(--ivory);
+    color: var(--charcoal);
+    border: 1px solid #E5DCCB;
+    border-radius: 25px;
+    padding: 9px 18px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: var(--gold);
+    color: var(--white);
+    border-color: var(--gold);
+}
+
+/* Product cards */
+
+.products-grid {
+    max-width: 1000px;
+}
+
+.product-card {
+    background: var(--white);
+    border: 1px solid #E5DCCB;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+/* Product photographs and placeholders */
+
+.product-image {
+    aspect-ratio: 1 / 1;
+    background: #F2EDE4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: var(--gold);
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.product-image svg {
+    width: 45px;
+    height: 45px;
+}
+
+.product-image span {
+    font-size: 12px;
+}
+
+/* Product information */
+
+.product-info {
+    padding: 16px;
+}
+
+.product-category {
+    color: var(--gray);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.product-info h3 {
+    font-size: 17px;
+    margin: 8px 0;
+}
+
+.product-price {
+    color: var(--gold);
+    font-weight: bold;
+    font-size: 17px;
+}
+
+/* Product button */
+
+.product-button {
+    width: 100%;
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    border-radius: 4px;
+    padding: 9px;
+    margin-top: 12px;
+}
+
+.product-button:disabled {
+    cursor: default;
+}
+
+/* Empty category */
+
+.empty-products {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: var(--gray);
+    padding: 35px;
+}
