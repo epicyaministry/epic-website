@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!--This is also the title of the tab on your browser-->
     <title>EPIC Young Adult Ministry</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <header>
@@ -121,53 +121,54 @@
             </p>
 
             <!-- Events grid -->
-            <div class="events-grid">
+            <!-- Automatically generated event cards -->
+            <div id="events-grid" class="events-grid"></div>
+    <!-- Interactive events calendar -->
+    <div class="calendar">
 
-                <!-- Weekly gathering -->
-                <article class="event-card">
+        <!-- Calendar navigation -->
+        <div class="calendar-header">
 
-                    <img src="assets/images/thursday-gathering.jpg" 
-                    alt="EPIC weekly gathering" 
-                    class="event-image">
+            <button id="prev-month" aria-label="Previous month">
+                <i data-lucide="chevron-left"></i>
+            </button>
 
-                <div class="event-content">
-                    <p class="event-category">Weekly Gathering</p>
-                    <h3>Thursday with EPIC</h3>
-                    <div class="event-details">
-                    <p>
-                        <i data-lucide="calendar"></i>
-                        Every Thursday
-                    </p>
+            <h3 id="calendar-month"></h3>
 
-                    <p>
-                        <i data-lucide="clock"></i>
-                        7:00 PM Mass
-                    </p>
+            <button id="next-month" aria-label="Next month">
+                <i data-lucide="chevron-right"></i>
+            </button>
 
-                    <p>
-                        <i data-lucide="map-pin"></i>
-                        St. Anthony of Padua
-                    </p>
+        </div>
 
-                </div>
+        <!-- Days of the week -->
+        <div class="calendar-weekdays">
+            <span>Sun</span>
+            <span>Mon</span>
+            <span>Tue</span>
+            <span>Wed</span>
+            <span>Thu</span>
+            <span>Fri</span>
+            <span>Sat</span>
+        </div>
 
-                <p class="event-description">
-                    Join us for an evening of faith,
-                    formation and fellowship.
-                </p>
-
-                <a href="https://www.instagram.com/epicyoungadultgroup/"
-                   class="event-button">
-                    Learn More
-                </a>
-            </div>
-        </article>
+        <!-- JavaScript will generate the dates here -->
+        <div id="calendar-days" class="calendar-days"></div>
+        <!-- Selected date information -->
+        <div id="calendar-event-info" class="calendar-event-info">
+            <h4>Select a date</h4>
+            <p>Click on a date to discover upcoming events.</p>
+</div>
     </div>
 </section>
     </main>
-    <!-- Lucide icon library via jsDelivr -->
+    <!-- Lucide icon library -->
     <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
-    <!-- Connect JavaScript file -->
-     <script src="script.js"></script>
+
+    <!-- Centralized event data -->
+    <script src="events.js"></script>
+
+    <!-- Website functionality -->
+    <script src="script.js?v=5"></script>
 </body>
 </html>

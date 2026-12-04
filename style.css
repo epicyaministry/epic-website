@@ -368,7 +368,8 @@ main {
 /* Events grid */
 .events-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    /* Automatically adjust columns to available space */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
     gap: 30px;
     max-width: 1200px;
     margin: 40px auto 0;
@@ -469,4 +470,163 @@ main {
     .events {
         padding: 60px 24px;
     }
+}
+/* Keep event cards and buttons aligned */
+.event-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.event-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.event-button {
+    margin-top: auto;
+}
+
+/* 9. Interactive events calendar */
+
+.calendar {
+    max-width: 850px;
+    margin: 60px auto 0;
+    padding: 30px;
+    background-color: var(--white);
+    border: 1px solid #E5DCCB;
+}
+
+/* Calendar month navigation */
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.calendar-header h3 {
+    font-family: Georgia, serif;
+    font-size: 26px;
+    font-weight: normal;
+}
+
+/* Previous and next month buttons */
+.calendar-header button {
+    background: none;
+    border: none;
+    color: var(--gold);
+    cursor: pointer;
+    padding: 10px;
+}
+
+.calendar-header button:hover {
+    background-color: #F0E6D2;
+}
+
+/* Seven columns for seven weekdays */
+.calendar-weekdays,
+.calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+}
+
+.calendar-weekdays {
+    color: var(--gray);
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+/* Individual calendar dates */
+.calendar-day {
+    padding: 15px 0;
+    text-align: center;
+    border: 1px solid #E5DCCB;
+    cursor: pointer;
+}
+
+.calendar-day:hover {
+    background-color: #F0E6D2;
+}
+
+/* Mobile calendar */
+@media (max-width: 600px) {
+    .calendar {
+        padding: 15px;
+    }
+
+    .calendar-header h3 {
+        font-size: 20px;
+    }
+
+    .calendar-weekdays {
+        font-size: 12px;
+    }
+}
+/* 10. Calendar event highlights */
+
+/* Dates with scheduled events */
+.calendar-day.event-day {
+    background-color: #F0E6D2;
+    color: var(--gold);
+    font-weight: bold;
+    position: relative;
+}
+
+/* Gold event indicator */
+.calendar-day.event-day::after {
+    content: "";
+    display: block;
+    width: 6px;
+    height: 6px;
+    background-color: var(--gold);
+    border-radius: 50%;
+    margin: 5px auto 0;
+}
+
+/* Highlight today's date */
+.calendar-day.today {
+    border: 2px solid var(--gold);
+}
+
+/* Event date hover effect */
+.calendar-day.event-day:hover {
+    background-color: var(--light-gold);
+    color: var(--charcoal);
+}
+
+/* 11. Selected calendar date */
+
+.calendar-day.selected {
+    background-color: var(--gold);
+    color: var(--white);
+}
+
+.calendar-day.selected::after {
+    background-color: var(--white);
+}
+
+/* Selected event information */
+.calendar-event-info {
+    margin-top: 25px;
+    padding: 25px;
+    background-color: var(--ivory);
+    border-left: 3px solid var(--gold);
+    text-align: left;
+}
+
+.calendar-event-info h4 {
+    font-family: Georgia, serif;
+    font-size: 24px;
+    font-weight: normal;
+    margin: 10px 0;
+}
+
+.calendar-event-info p {
+    color: var(--gray);
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 8px 0;
 }
