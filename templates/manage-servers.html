@@ -102,6 +102,7 @@
                         <th>Email</th>
                         <th>Role</th>
                         <th>Status</th>
+                        <th>Actions</th>
                     </tr>
                 </thead>
 
@@ -143,13 +144,109 @@
                                 {{ server.status | capitalize }}
                             </span>
                         </td>
+<!-- Server account actions -->
+<td>
 
+    <!-- Edit server account -->
+    <a href="{{ url_for('edit_server', server_id=server.id) }}"
+       class="edit-server-button"
+       title="Edit Server">
+
+        <i data-lucide="pencil"></i>
+        Edit
+
+    </a>
+
+    <!-- Resend invitation for invited accounts only -->
+    {% if server.status == "invited" %}
+
+        <form method="POST"
+              action="{{ url_for('resend_invitation', server_id=server.id) }}"
+              class="server-action-form">
+
+            <input type="hidden"
+                   name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <button type="submit"
+                    class="resend-invitation-button">
+
+                <i data-lucide="mail"></i>
+                Resend Invitation
+
+            </button>
+
+        </form>
+
+    {% endif %}
+
+    <!-- Account status management -->
+{% if server.id != current_user.id|int %}
+
+    {% if server.status == "active" %}
+
+        <!-- Deactivate an active account -->
+        <form
+            method="POST"
+            action="{{ url_for('deactivate_server', server_id=server.id) }}"
+            class="server-action-form"
+            data-status-action="deactivate"
+            data-server-name="{{ server.first_name }} {{ server.last_name }}"
+            >
+            <input
+                type="hidden"
+                name="csrf_token"
+                value="{{ csrf_token() }}"
+            >
+
+            <button
+                type="submit"
+                class="deactivate-server-button"
+                disabled
+            >
+                <i data-lucide="user-x"></i>
+                Deactivate
+            </button>
+
+        </form>
+
+    {% elif server.status == "inactive" %}
+
+        <!-- Reactivate an inactive account -->
+        <form
+            method="POST"
+            action="{{ url_for('reactivate_server', server_id=server.id) }}"
+            class="server-action-form"
+            data-status-action="reactivate"
+            data-server-name="{{ server.first_name }} {{ server.last_name }}"
+            >
+            <input
+                type="hidden"
+                name="csrf_token"
+                value="{{ csrf_token() }}"
+            >
+
+            <button
+                type="submit"
+                class="reactivate-server-button"
+                disabled
+            >
+                <i data-lucide="user-check"></i>
+                Reactivate
+            </button>
+
+        </form>
+
+    {% endif %}
+
+{% endif %}
+</td>
                     </tr>
 
                     {% else %}
 
                     <tr>
-                        <td colspan="4">
+                        <td colspan="5">
                             No server accounts found.
                         </td>
                     </tr>
@@ -166,5 +263,60 @@
 
 <!-- Server directory functionality -->
 <script src="{{ url_for('static', filename='server-management.js') }}"></script>
+
+
+<!-- Account status confirmation dialog -->
+<dialog
+    id="account-status-dialog"
+    class="account-status-dialog"
+    aria-labelledby="status-dialog-title"
+    aria-describedby="status-dialog-description"
+>
+
+    <!-- Dialog icon -->
+    <div class="status-dialog-icon" id="status-dialog-icon">
+        <i data-lucide="user-x"></i>
+    </div>
+
+    <!-- Dialog heading -->
+    <h2 id="status-dialog-title">
+        Confirm Account Status Change
+    </h2>
+
+    <!-- Account information -->
+    <p id="status-dialog-description"></p>
+
+    <!-- Explain the consequences -->
+    <div
+        class="status-dialog-information"
+        id="status-dialog-information"
+    ></div>
+
+    <!-- Dialog action buttons -->
+    <div class="status-dialog-actions">
+
+        <button
+            type="button"
+            id="cancel-status-change"
+            class="portal-secondary-button"
+            autofocus
+        >
+            Cancel
+        </button>
+
+        <button
+            type="button"
+            id="confirm-status-change"
+            class="status-confirm-button"
+        >
+            Confirm
+        </button>
+
+    </div>
+
+</dialog>
+
+<!-- Account status confirmation functionality -->
+<script src="{{ url_for('static', filename='account-status.js') }}"></script>
 
 {% endblock %}

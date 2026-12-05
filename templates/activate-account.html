@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Activate Account | EPIC</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='portal.css') }}">
+
+</head>
+
+<body class="portal-page">
+
+    <!-- EPIC branding -->
+    <header class="portal-header">
+
+        <a href="{{ url_for('home') }}">
+
+            <img
+                src="{{ url_for('static', filename='assets/images/epic-logo-transparent.png') }}"
+                alt="EPIC Young Adults"
+                class="portal-logo">
+
+        </a>
+
+    </header>
+
+    <!-- Account activation -->
+    <main class="activation-section">
+
+        <div class="activation-card">
+
+            <div class="activation-icon">
+                <i data-lucide="shield-check"></i>
+            </div>
+
+            {% if success %}
+
+                <p class="portal-label">ACCOUNT ACTIVATED</p>
+
+                <h1>Welcome to the Team!</h1>
+
+                <p class="activation-description">
+                    Your account has been successfully activated.
+                    You can now sign in to the EPIC Servers Portal
+                    using your username and new password.
+                </p>
+
+                <a href="{{ url_for('server_login') }}"
+                   class="portal-primary-button">
+
+                    <i data-lucide="log-in"></i>
+
+                    Sign In to the Portal
+
+                </a>
+
+            {% elif account %}
+
+                <p class="portal-label">CALLED TO SERVE</p>
+
+                <h1>Welcome, {{ account.first_name }}!</h1>
+
+                <p class="activation-description">
+                    Activate your account and begin your
+                    journey as part of the EPIC serving team.
+                </p>
+
+                <!-- Account information -->
+                <div class="activation-account">
+
+                    <span>Your Username</span>
+
+                    <strong>{{ account.username }}</strong>
+
+                </div>
+
+                <!-- Display validation errors -->
+                {% if error %}
+
+                    <div class="login-error" role="alert">
+                        {{ error }}
+                    </div>
+
+                {% endif %}
+
+                <!-- Password creation form -->
+                <form method="POST" class="activation-form">
+
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ csrf_token() }}">
+
+                    <div class="server-field">
+
+                        <label for="password">
+                            Create Password
+                        </label>
+
+                        <input type="password"
+                               id="password"
+                               name="password"
+                               minlength="12"
+                               maxlength="128"
+                               autocomplete="new-password"
+                               required>
+
+                    </div>
+
+                    <div class="server-field">
+
+                        <label for="confirm_password">
+                            Confirm Password
+                        </label>
+
+                        <input type="password"
+                               id="confirm_password"
+                               name="confirm_password"
+                               minlength="12"
+                               maxlength="128"
+                               autocomplete="new-password"
+                               required>
+
+                    </div>
+
+                    <div class="password-requirements">
+
+                        <i data-lucide="info"></i>
+
+                        <span>
+                            Your password must contain at
+                            least 12 characters. A long,
+                            unique passphrase is recommended.
+                        </span>
+
+                    </div>
+
+                    <button type="submit"
+                            class="portal-primary-button">
+
+                        <i data-lucide="shield-check"></i>
+
+                        Activate My Account
+
+                    </button>
+
+                </form>
+
+            {% else %}
+
+                <!-- Invalid or expired invitation -->
+                <p class="portal-label">ACCOUNT ACTIVATION</p>
+
+                <h1>Invitation Unavailable</h1>
+
+                <p class="activation-description">
+                    This invitation is invalid, expired,
+                    or has already been used.
+                    Please contact an EPIC administrator
+                    to request a new invitation.
+                </p>
+
+                <a href="{{ url_for('server_login') }}"
+                   class="portal-primary-button">
+
+                    Return to Login
+
+                </a>
+
+            {% endif %}
+
+            <!-- Scripture -->
+            <div class="activation-scripture">
+
+                <p>
+                    "Through love serve one another."
+                </p>
+
+                <span>Galatians 5:13</span>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+    <script>
+        lucide.createIcons();
+    </script>
+
+</body>
+
+</html>

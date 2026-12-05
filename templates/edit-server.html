@@ -1,0 +1,234 @@
+{% extends "portal-base.html" %}
+
+{% block title %}Edit Server{% endblock %}
+
+{% block page_title %}Edit Server{% endblock %}
+
+{% block content %}
+
+<!-- Page introduction -->
+<div class="dashboard-welcome">
+
+    <a href="{{ url_for('manage_servers') }}"
+       class="portal-back-link">
+        <i data-lucide="arrow-left"></i>
+        Back to Server Directory
+    </a>
+
+    <p class="portal-label">ADMINISTRATION</p>
+
+    <h1>Edit Server Account</h1>
+
+    <p>Manage account information and ministry responsibilities.</p>
+
+</div>
+
+<!-- Edit server form -->
+<form class="server-form"
+      method="POST"
+      action="{{ url_for('edit_server', server_id=server.id) }}">
+
+    <!-- CSRF protection -->
+    <input type="hidden"
+           name="csrf_token"
+           value="{{ csrf_token() }}">
+
+    {% if error %}
+        <div class="login-error" role="alert">
+            {{ error }}
+        </div>
+    {% endif %}
+
+    <!-- Account identity -->
+    <div class="edit-account-summary">
+
+        <div class="profile-avatar">
+            {{ server.first_name[0] }}{{ server.last_name[0] }}
+        </div>
+
+        <div class="edit-account-identity">
+
+            <strong>
+                {{ server.first_name }} {{ server.last_name }}
+            </strong>
+
+            <span>{{ server.username }}</span>
+
+        </div>
+
+        <span class="account-status status-{{ server.status }}">
+            {{ server.status | capitalize }}
+        </span>
+
+    </div>
+
+    <!-- Personal information -->
+    <section class="server-form-section">
+
+        <h3>Personal Information</h3>
+
+        <div class="server-form-grid">
+
+            <div class="server-field">
+
+                <label for="first_name">First Name</label>
+
+                <input type="text"
+                       id="first_name"
+                       name="first_name"
+                       value="{{ server.first_name }}"
+                       maxlength="60"
+                       required>
+
+            </div>
+
+            <div class="server-field">
+
+                <label for="last_name">Last Name</label>
+
+                <input type="text"
+                       id="last_name"
+                       name="last_name"
+                       value="{{ server.last_name }}"
+                       maxlength="60"
+                       required>
+
+            </div>
+
+            <div class="server-field">
+
+                <label for="email">Email Address</label>
+
+                <input type="email"
+                    id="email"
+                    name="email"
+                    value="{{ server.email }}"
+                    readonly>
+
+            </div>
+
+            <div class="server-field">
+
+                <label for="username">Username</label>
+
+                <input type="text"
+                       id="username"
+                       value="{{ server.username }}"
+                       readonly>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Account permissions -->
+    <section class="server-form-section">
+
+        <h3>Account Permissions</h3>
+
+        <div class="server-field">
+
+            <label for="role">Account Role</label>
+
+            <select id="role" name="role" required>
+
+                {% for role in [
+                    "administrator",
+                    "coordinator",
+                    "subcoordinator",
+                    "server"
+                ] %}
+
+                    <option value="{{ role }}"
+                        {% if server.role == role %}selected{% endif %}>
+
+                        {{ role | capitalize }}
+
+                    </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+    </section>
+
+    <!-- Committee assignments -->
+    <section class="server-form-section">
+
+        <h3>Committee Assignments</h3>
+
+        <p>
+            Select the committees this server belongs to
+            and assign their responsibilities.
+        </p>
+
+        <div class="edit-committee-list">
+
+            {% for committee in committees %}
+
+                <div class="edit-committee-row">
+
+                    <label class="edit-committee-name">
+
+                        <input type="checkbox"
+                               name="committees"
+                               value="{{ committee.id }}"
+                               {% if committee.id in assigned_committees %}
+                                   checked
+                               {% endif %}>
+
+                        <span>{{ committee.name }}</span>
+
+                    </label>
+
+                    <select name="position_{{ committee.id }}"
+                            aria-label="Position in {{ committee.name }}">
+
+                        <option value="server"
+                            {% if assigned_committees.get(committee.id) != "director" %}
+                                selected
+                            {% endif %}>
+                            Server
+                        </option>
+
+                        <option value="director"
+                            {% if assigned_committees.get(committee.id) == "director" %}
+                                selected
+                            {% endif %}>
+                            Director
+                        </option>
+
+                    </select>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+    <!-- Form actions -->
+    <div class="server-form-actions">
+
+        <a href="{{ url_for('manage_servers') }}"
+           class="portal-secondary-button">
+            Cancel
+        </a>
+
+        <button type="submit"
+                class="portal-primary-button">
+
+            <i data-lucide="save"></i>
+            Save Changes
+
+        </button>
+
+    </div>
+
+</form>
+
+{% endblock %}

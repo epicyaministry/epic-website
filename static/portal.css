@@ -1202,3 +1202,1450 @@ a.sidebar-link:hover {
     }
 
 }
+
+/* ========================================
+   ACCOUNT ACTIVATION PAGE
+======================================== */
+
+.activation-section {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+    background: var(--ivory);
+}
+
+.activation-card {
+    width: 100%;
+    max-width: 440px;
+    box-sizing: border-box;
+    padding: 35px;
+    background: var(--white);
+    border: 1px solid #E5DCCB;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+}
+
+/* Security icon */
+.activation-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #F2EDE4;
+    color: var(--gold);
+    border-radius: 50%;
+}
+
+.activation-icon svg {
+    width: 30px;
+    height: 30px;
+}
+
+/* Page heading */
+.activation-card h1 {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 27px;
+    color: var(--charcoal);
+    margin: 12px 0;
+}
+
+.activation-description {
+    color: var(--gray);
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+/* Assigned username */
+.activation-account {
+    background: var(--ivory);
+    border: 1px solid #E5DCCB;
+    border-radius: 6px;
+    padding: 15px;
+    margin-bottom: 25px;
+}
+
+.activation-account span {
+    display: block;
+    color: var(--gray);
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.activation-account strong {
+    font-size: 17px;
+    color: var(--charcoal);
+}
+
+/* Password form */
+.activation-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    text-align: left;
+}
+
+.activation-form button {
+    width: 100%;
+}
+
+/* Password instructions */
+.password-requirements {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px;
+    background: var(--ivory);
+    border-radius: 5px;
+    color: var(--gray);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.password-requirements svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    color: var(--gold);
+}
+
+/* Scripture */
+.activation-scripture {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #E5DCCB;
+}
+
+.activation-scripture p {
+    font-family: 'Libre Baskerville', serif;
+    font-size: 13px;
+    font-style: italic;
+    color: var(--gold);
+}
+
+.activation-scripture span {
+    font-size: 11px;
+    color: var(--gray);
+}
+
+/* Mobile responsiveness */
+@media (max-width: 480px) {
+
+    .activation-card {
+        padding: 25px;
+    }
+
+}
+
+/* ========================================
+   PORTAL SYSTEM NOTIFICATIONS
+======================================== */
+
+.portal-notification {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    margin-bottom: 25px;
+    border: 1px solid;
+    border-radius: 7px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.portal-notification svg {
+    width: 21px;
+    height: 21px;
+    flex-shrink: 0;
+}
+
+/* Successful operations */
+.notification-success {
+    background: #EDF7EF;
+    border-color: #B7DFC0;
+    color: #276738;
+}
+
+/* Operations requiring attention */
+.notification-warning {
+    background: #FFF8E6;
+    border-color: #E8D49A;
+    color: #856404;
+}
+
+/* ========================================
+   SERVER DIRECTORY ACTIONS
+======================================== */
+
+.server-action-form {
+    margin: 0;
+}
+
+.resend-invitation-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 8px 12px;
+    background: transparent;
+    border: 1px solid var(--gold);
+    border-radius: 5px;
+    color: var(--gold);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.2s;
+}
+
+.resend-invitation-button svg {
+    width: 15px;
+    height: 15px;
+}
+
+.resend-invitation-button:hover {
+    background: var(--gold);
+    color: var(--white);
+}
+
+.no-server-action {
+    color: var(--gray);
+}
+
+/* ========================================
+   PASSWORD RECOVERY PAGE
+======================================== */
+
+/* Center the return link below the main button */
+.recovery-back-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: fit-content;
+    margin: 25px auto 0;
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.recovery-back-link svg {
+    width: 16px;
+    height: 16px;
+}
+
+.recovery-back-link:hover {
+    text-decoration: underline;
+}
+
+/* ========================================
+   RESPONSIVE SIDEBAR CONTROLS
+======================================== */
+
+/* Prevent the dashboard from overflowing */
+.workspace-main {
+    min-width: 0;
+}
+
+/* Group the toggle button and page title */
+.workspace-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-width: 0;
+}
+
+/* Sidebar toggle button */
+.sidebar-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--gold);
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.sidebar-toggle:hover {
+    background: var(--gold);
+    color: var(--white);
+}
+
+.sidebar-toggle svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Keep navigation icons from shrinking */
+.sidebar-link svg,
+.sidebar-logout svg {
+    flex-shrink: 0;
+}
+
+/* Hide mobile overlay by default */
+.sidebar-overlay {
+    display: none;
+}
+
+/* ========================================
+   COLLAPSED DESKTOP SIDEBAR
+======================================== */
+
+@media (min-width: 769px) {
+
+    .portal-workspace.sidebar-collapsed {
+        grid-template-columns: 80px minmax(0, 1fr);
+    }
+
+    .sidebar-collapsed .portal-sidebar {
+        padding: 20px 12px;
+    }
+
+    .sidebar-collapsed .sidebar-text,
+    .sidebar-collapsed .sidebar-label,
+    .sidebar-collapsed .sidebar-brand h2,
+    .sidebar-collapsed .sidebar-brand p {
+        display: none;
+    }
+
+    .sidebar-collapsed .sidebar-brand img {
+        width: 45px;
+        max-width: 100%;
+        height: auto;
+    }
+
+    .sidebar-collapsed .sidebar-link,
+    .sidebar-collapsed .sidebar-logout {
+        justify-content: center;
+        padding: 14px 0;
+        gap: 0;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .sidebar-collapsed .sidebar-link svg,
+    .sidebar-collapsed .sidebar-logout svg {
+        width: 21px;
+        height: 21px;
+    }
+
+}
+
+/* ========================================
+   MOBILE SLIDING SIDEBAR
+======================================== */
+
+@media (max-width: 768px) {
+
+    /* Dashboard occupies the entire screen */
+    .portal-workspace {
+        display: block;
+    }
+
+    /* Hide sidebar outside the screen */
+    .portal-sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 260px;
+        max-width: 85vw;
+        height: 100dvh;
+        box-sizing: border-box;
+        overflow-y: auto;
+        z-index: 1001;
+
+        transform: translateX(-100%);
+        visibility: hidden;
+        transition: transform 0.25s ease,
+                    visibility 0.25s;
+    }
+
+    /* Display sidebar when opened */
+    .portal-workspace.sidebar-open .portal-sidebar {
+        transform: translateX(0);
+        visibility: visible;
+    }
+
+    /* Darken the background */
+    .sidebar-overlay {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 1000;
+        opacity: 0;
+        visibility: hidden;
+        transition: 0.25s ease;
+    }
+
+    .sidebar-open .sidebar-overlay {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    /* Prevent background scrolling */
+    .portal-workspace.sidebar-open {
+        overflow: hidden;
+    }
+
+    /* Compact dashboard header */
+    .workspace-header {
+        padding: 15px 18px;
+        gap: 12px;
+    }
+
+    .workspace-heading {
+        gap: 10px;
+    }
+
+    .workspace-heading h2 {
+        font-size: 18px;
+    }
+
+    .workspace-content {
+        padding: 20px 16px;
+    }
+
+    /* Keep the avatar but hide profile text */
+    .profile-information {
+        display: none;
+    }
+
+}
+
+/* Ensure the sidebar toggle remains visible */
+.workspace-header .sidebar-toggle {
+    display: inline-flex;
+    visibility: visible;
+    opacity: 1;
+    flex-shrink: 0;
+}
+
+/* =========================================
+   EDIT SERVER ACCOUNT
+   ========================================= */
+
+/* Account identity summary */
+.edit-account-summary {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    background: var(--ivory);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 25px;
+}
+
+/* Server name and username */
+.edit-account-identity {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+}
+
+.edit-account-identity strong {
+    font-size: 18px;
+    color: var(--charcoal);
+}
+
+.edit-account-identity span {
+    font-size: 14px;
+    color: var(--gray);
+}
+
+/* Read-only username field */
+.server-field input[readonly] {
+    background-color: #F2EDE4;
+    color: var(--gray);
+    cursor: default;
+}
+
+/* Committee assignment list */
+.edit-committee-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+/* Individual committee row */
+.edit-committee-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--white);
+}
+
+/* Committee checkbox and name */
+.edit-committee-name {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.edit-committee-name input {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--gold);
+    flex-shrink: 0;
+}
+
+/* Committee position dropdown */
+.edit-committee-row select {
+    width: 130px;
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--white);
+    color: var(--charcoal);
+    font-family: inherit;
+    flex-shrink: 0;
+}
+
+/* Disabled save button */
+.server-form button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+
+    .edit-committee-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .edit-committee-row select {
+        width: 100%;
+    }
+
+    .edit-account-summary {
+        flex-wrap: wrap;
+    }
+
+    .edit-account-identity strong {
+        font-size: 16px;
+    }
+
+}
+
+/* Edit server directory button */
+.edit-server-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 12px;
+    border: 1px solid var(--gold);
+    border-radius: 5px;
+    color: var(--gold);
+    background: transparent;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.edit-server-button svg {
+    width: 14px;
+    height: 14px;
+}
+
+.edit-server-button:hover {
+    background: var(--gold);
+    color: var(--white);
+}
+
+/* Space between account action buttons */
+.server-action-form {
+    margin-top: 8px;
+}
+
+/* ========================================
+   ADMINISTRATIVE ACTIVITY HISTORY
+======================================== */
+
+/* Activity statistics layout */
+.activity-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+/* Individual statistic cards */
+.activity-stat-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.activity-stat-card svg {
+    width: 26px;
+    height: 26px;
+    color: var(--gold);
+}
+
+.activity-stat-card span {
+    color: var(--gray);
+    font-size: 14px;
+}
+
+.activity-stat-card strong {
+    font-size: 32px;
+    color: var(--charcoal);
+}
+
+/* Search and filter toolbar */
+.activity-toolbar {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.activity-search {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+.activity-search svg {
+    width: 18px;
+    color: var(--gray);
+    flex-shrink: 0;
+}
+
+.activity-search input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font: inherit;
+}
+
+.activity-search:focus-within {
+    outline: 2px solid var(--gold);
+}
+
+.activity-toolbar select {
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--white);
+    color: var(--charcoal);
+    font: inherit;
+}
+
+/* Activity records */
+.activity-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.activity-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.activity-card-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.activity-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    background: #F2EDE4;
+    color: var(--gold);
+    border-radius: 10px;
+}
+
+.activity-information {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.activity-information h3 {
+    margin: 0 0 8px;
+    font-size: 17px;
+    color: var(--charcoal);
+}
+
+.activity-information p {
+    margin: 0 0 10px;
+    color: var(--gray);
+    font-size: 14px;
+}
+
+.activity-timestamp {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--gray);
+    font-size: 12px;
+}
+
+.activity-timestamp svg {
+    width: 14px;
+    height: 14px;
+}
+
+/* Expandable activity details */
+.activity-details {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
+
+.activity-details summary {
+    cursor: pointer;
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.activity-comparison {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+
+/* Before and after comparison panels */
+.activity-before,
+.activity-after {
+    padding: 20px;
+    border-radius: 8px;
+    overflow-wrap: anywhere;
+}
+
+.activity-before {
+    background: #FBF3F1;
+    border: 1px solid #EAD6D2;
+}
+
+.activity-after {
+    background: #F0F5EE;
+    border: 1px solid #D5E3D0;
+}
+
+.activity-before h4 {
+    color: #A34B42;
+}
+
+.activity-after h4 {
+    color: #427044;
+}
+
+.activity-comparison h4 {
+    margin: 0 0 16px;
+}
+
+.activity-detail-row {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+}
+
+.activity-detail-row:last-child {
+    border-bottom: none;
+}
+
+.activity-detail-row span {
+    font-size: 12px;
+    color: var(--gray);
+}
+
+.activity-detail-row strong {
+    font-size: 14px;
+    color: var(--charcoal);
+}
+
+/* Empty activity history */
+.activity-empty {
+    text-align: center;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 50px 20px;
+}
+
+.activity-empty svg {
+    width: 40px;
+    height: 40px;
+    color: var(--gold);
+}
+
+.activity-empty p {
+    color: var(--gray);
+}
+
+/* Mobile responsiveness */
+@media (max-width: 600px) {
+
+    .activity-stats,
+    .activity-comparison {
+        grid-template-columns: 1fr;
+    }
+
+    .activity-toolbar {
+        flex-direction: column;
+    }
+
+    .activity-card {
+        padding: 18px;
+    }
+
+}
+
+/* Display each committee assignment on its own line */
+.activity-detail-row strong {
+    white-space: pre-line;
+    line-height: 1.7;
+}
+
+/* Hide activities that do not match the filters */
+.activity-card[hidden],
+.activity-empty[hidden] {
+    display: none;
+}
+
+#activity-no-results {
+    margin-top: 20px;
+}
+
+/* ========================================
+   ACCOUNT STATUS CONFIRMATION DIALOG
+======================================== */
+
+/* Main confirmation window */
+.account-status-dialog {
+    width: 460px;
+    max-width: calc(100% - 32px);
+    max-height: calc(100dvh - 32px);
+    box-sizing: border-box;
+    padding: 32px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--white);
+    color: var(--charcoal);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    overflow-y: auto;
+}
+
+/* Darkened background behind the dialog */
+.account-status-dialog::backdrop {
+    background: rgba(28, 28, 28, 0.65);
+    backdrop-filter: blur(3px);
+}
+
+/* Circular confirmation icon */
+.status-dialog-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: #FBF3F1;
+    color: #A34B42;
+}
+
+.status-dialog-icon svg {
+    width: 30px;
+    height: 30px;
+}
+
+/* Reactivation icon colors */
+.account-status-dialog.reactivation .status-dialog-icon {
+    background: #F0F5EE;
+    color: #427044;
+}
+
+/* Dialog heading */
+.account-status-dialog h2 {
+    font-family: "Libre Baskerville", serif;
+    font-size: 22px;
+    line-height: 1.5;
+    margin: 0 0 15px;
+}
+
+/* Account description */
+#status-dialog-description {
+    color: var(--gray);
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+    overflow-wrap: anywhere;
+}
+
+/* Explanation of account status changes */
+.status-dialog-information {
+    background: var(--ivory);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px;
+    margin-bottom: 25px;
+    text-align: left;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.status-dialog-information ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.status-dialog-information li + li {
+    margin-top: 8px;
+}
+
+/* Dialog action buttons */
+.status-dialog-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.status-dialog-actions button {
+    width: 100%;
+    box-sizing: border-box;
+    justify-content: center;
+}
+
+/* Confirmation button */
+.status-confirm-button {
+    padding: 12px 16px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: #A34B42;
+    color: var(--white);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.status-confirm-button:hover {
+    background: #873B34;
+}
+
+/* Reactivation confirmation button */
+.account-status-dialog.reactivation .status-confirm-button {
+    background: #427044;
+}
+
+.account-status-dialog.reactivation .status-confirm-button:hover {
+    background: #345A36;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 480px) {
+
+    .account-status-dialog {
+        padding: 24px;
+    }
+
+    .account-status-dialog h2 {
+        font-size: 19px;
+    }
+
+    .status-dialog-actions {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* Shared account status buttons */
+.deactivate-server-button,
+.reactivate-server-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 15px;
+    border: 1px solid;
+    border-radius: 6px;
+    background: transparent;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* Deactivate button */
+.deactivate-server-button {
+    color: #A34B42;
+    border-color: #A34B42;
+}
+
+.deactivate-server-button:hover {
+    background: #A34B42;
+    color: white;
+}
+
+/* Reactivate button */
+.reactivate-server-button {
+    color: #427044;
+    border-color: #427044;
+}
+
+.reactivate-server-button:hover {
+    background: #427044;
+    color: white;
+}
+
+/* Button icon sizes */
+.deactivate-server-button svg,
+.reactivate-server-button svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* Account deactivation activity */
+.activity-icon.server_deactivated {
+    background: #FBF3F1;
+    color: #A34B42;
+}
+
+/* Account reactivation activity */
+.activity-icon.server_reactivated {
+    background: #F0F5EE;
+    color: #427044;
+}
+
+/* Prevent account actions when confirmation is unavailable */
+.deactivate-server-button:disabled,
+.reactivate-server-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+
+/* ==========================================
+   COMMITTEE MANAGEMENT
+========================================== */
+
+.committee-management-section {
+    margin-top: 30px;
+}
+
+.committee-management-heading {
+    margin-bottom: 24px;
+}
+
+.committee-management-heading h2 {
+    font-family: "Libre Baskerville", serif;
+    color: var(--charcoal);
+    font-size: 23px;
+    margin: 0 0 10px;
+}
+
+.committee-management-heading p {
+    color: var(--gray);
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* Responsive committee grid */
+
+.committee-management-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+/* Individual committee cards */
+
+.committee-management-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    min-width: 0;
+    transition: box-shadow 0.2s ease;
+}
+
+.committee-management-card:hover {
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+}
+
+/* Committee icons */
+
+.committee-management-icon {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--ivory);
+    color: var(--gold);
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.committee-management-icon svg {
+    width: 26px;
+    height: 26px;
+}
+
+/* Committee information */
+
+.committee-management-card h3 {
+    font-family: "Libre Baskerville", serif;
+    color: var(--charcoal);
+    font-size: 18px;
+    line-height: 1.5;
+    margin: 0 0 12px;
+}
+
+.committee-management-description {
+    color: var(--gray);
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0 0 24px;
+    flex: 1;
+}
+
+/* Committee statistics */
+
+.committee-management-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 0;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.committee-management-stats div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.committee-management-stats div + div {
+    border-left: 1px solid var(--border);
+}
+
+.committee-management-stats strong {
+    font-size: 23px;
+    color: var(--charcoal);
+}
+
+.committee-management-stats span {
+    font-size: 12px;
+    color: var(--gray);
+}
+
+/* View Committee button */
+
+.committee-view-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 12px 15px;
+    box-sizing: border-box;
+    background: transparent;
+    border: 1px solid var(--gold);
+    border-radius: 7px;
+    color: var(--gold);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.committee-view-button svg {
+    width: 17px;
+    height: 17px;
+}
+
+.committee-view-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Tablet layout */
+
+@media (max-width: 1100px) {
+    .committee-management-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+    .committee-management-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ==========================================
+   INDIVIDUAL COMMITTEE WORKSPACE
+========================================== */
+
+/* Committee statistics */
+
+.committee-detail-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin: 28px 0;
+}
+
+.committee-stat-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.committee-stat-card svg {
+    width: 25px;
+    height: 25px;
+    color: var(--gold);
+}
+
+.committee-stat-card span {
+    color: var(--gray);
+    font-size: 14px;
+}
+
+.committee-stat-card strong {
+    font-size: 30px;
+    color: var(--charcoal);
+}
+
+/* Committee information panels */
+
+.committee-detail-panel {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 26px;
+    margin-bottom: 24px;
+    min-width: 0;
+}
+
+.committee-panel-heading {
+    margin-bottom: 24px;
+}
+
+.committee-panel-heading h2 {
+    font-family: "Libre Baskerville", serif;
+    font-size: 21px;
+    color: var(--charcoal);
+    margin: 0 0 10px;
+}
+
+.committee-panel-heading p {
+    color: var(--gray);
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Committee directors */
+
+.committee-directors-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.committee-director-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    background: var(--ivory);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.committee-director-card .profile-avatar {
+    flex-shrink: 0;
+}
+
+.committee-member-identity {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex: 1;
+    min-width: 0;
+    gap: 6px;
+}
+
+.committee-member-identity strong {
+    color: var(--charcoal);
+    overflow-wrap: anywhere;
+}
+
+.committee-member-identity > span:not(.account-status) {
+    font-size: 13px;
+    color: var(--gray);
+}
+
+/* Committee servers table */
+
+.committee-table-wrapper {
+    overflow-x: auto;
+}
+
+.committee-members-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+.committee-members-table th {
+    text-align: left;
+    background: var(--ivory);
+    color: var(--gray);
+    font-size: 13px;
+    padding: 15px;
+}
+
+.committee-members-table td {
+    padding: 18px 15px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    color: var(--charcoal);
+}
+
+.committee-members-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.committee-empty-state {
+    grid-column: 1 / -1;
+    color: var(--gray);
+    font-size: 14px;
+    padding: 20px;
+    text-align: center;
+}
+
+/* Responsive committee workspace */
+
+@media (max-width: 1100px) {
+    .committee-directors-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .committee-detail-stats {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .committee-detail-panel {
+        padding: 18px;
+    }
+
+    .committee-director-card {
+        flex-wrap: wrap;
+        padding: 15px;
+    }
+}
+
+/* Committee workspace header */
+
+.committee-detail-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.committee-detail-header .portal-back-link {
+    margin-bottom: 25px;
+}
+
+.committee-detail-header .portal-label {
+    display: block;
+    margin-bottom: 12px;
+}
+
+.committee-detail-header h1 {
+    margin: 0 0 12px;
+}
+
+.committee-detail-header p {
+    margin: 0;
+}
+/* Committee navigation interaction */
+
+.committee-view-button {
+    transition: background-color 0.2s ease,
+                color 0.2s ease;
+}
+
+.committee-view-button:hover {
+    background-color: var(--gold);
+    color: var(--white);
+}
+
+.committee-view-button:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}

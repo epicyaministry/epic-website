@@ -1,0 +1,104 @@
+
+{% extends "portal-base.html" %}
+
+{% block title %}Manage Committees | EPIC{% endblock %}
+
+{% block page_title %}Committees{% endblock %}
+
+{% block content %}
+
+<!-- Page introduction -->
+<section class="dashboard-welcome">
+
+    <span class="section-label">ADMINISTRATION</span>
+
+    <h1>Manage Committees</h1>
+
+    <p>Many gifts. One mission. United in Christ.</p>
+
+</section>
+
+<!-- Committee overview -->
+<section class="committee-management-section">
+
+    <div class="committee-management-heading">
+        <h2>Our Committees</h2>
+
+        <p>
+            Explore ministry teams, leadership and
+            active committee assignments.
+        </p>
+    </div>
+
+    <!-- Associate each committee with an icon -->
+    {% set committee_icons = {
+        "Secretary": "clipboard-list",
+        "Treasury": "wallet",
+        "Social Media & Communications Committee": "megaphone",
+        "Fellowship Committee": "handshake",
+        "Spiritual": "book-open",
+        "Thursday": "calendar-days",
+        "Assisting Members": "heart-handshake"
+    } %}
+
+    <!-- Generate committee cards dynamically -->
+    <div class="committee-management-grid">
+
+        {% for committee in committees %}
+
+        <article class="committee-management-card">
+
+            <!-- Committee identity -->
+            <div class="committee-management-icon">
+                <i data-lucide="{{ committee_icons.get(committee.name, 'users') }}"></i>
+            </div>
+
+            <h3>{{ committee.name }}</h3>
+
+            <p class="committee-management-description">
+                {{ committee.description or "Serving together for the mission of EPIC." }}
+            </p>
+
+            <!-- Active committee statistics -->
+            <div class="committee-management-stats">
+
+                <div>
+                    <strong>{{ committee.total_directors }}</strong>
+                    <span>Directors</span>
+                </div>
+
+                <div>
+                    <strong>{{ committee.total_servers }}</strong>
+                    <span>Servers</span>
+                </div>
+
+                <div>
+                    <strong>{{ committee.total_members }}</strong>
+                    <span>Total</span>
+                </div>
+
+            </div>
+
+            <!-- Committee detail page will be connected later -->
+            <!-- Open the individual committee workspace -->
+<a href="{{ url_for('committee_detail', committee_id=committee.id) }}"
+   class="committee-view-button">
+
+    View Committee
+    <i data-lucide="arrow-right"></i>
+
+</a>
+
+        </article>
+
+        {% else %}
+
+        <p>No committees have been registered.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

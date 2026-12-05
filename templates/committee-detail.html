@@ -1,0 +1,187 @@
+
+{% extends "portal-base.html" %}
+
+{% block title %}{{ committee.name }}{% endblock %}
+
+{% block page_title %}{{ committee.name }}{% endblock %}
+
+{% block content %}
+
+<!-- Committee introduction -->
+<section class="dashboard-welcome committee-detail-header">
+
+    <a href="{{ url_for('manage_committees') }}"
+       class="portal-back-link">
+
+        <i data-lucide="arrow-left"></i>
+        Back to Committees
+
+    </a>
+
+    <span class="portal-label">COMMITTEE WORKSPACE</span>
+
+    <h1>{{ committee.name }}</h1>
+
+    <p>
+        {{ committee.description or
+           "Serving together for the mission of EPIC." }}
+    </p>
+
+</section>
+
+<!-- Active committee statistics -->
+<section class="committee-detail-stats">
+
+    <article class="committee-stat-card">
+        <i data-lucide="shield-check"></i>
+        <span>Active Directors</span>
+        <strong>{{ active_directors }}</strong>
+    </article>
+
+    <article class="committee-stat-card">
+        <i data-lucide="users"></i>
+        <span>Active Servers</span>
+        <strong>{{ active_servers }}</strong>
+    </article>
+
+    <article class="committee-stat-card">
+        <i data-lucide="user-check"></i>
+        <span>Active Members</span>
+        <strong>{{ active_members }}</strong>
+    </article>
+
+</section>
+
+<!-- Committee leadership -->
+<section class="committee-detail-panel">
+
+    <div class="committee-panel-heading">
+        <h2>Committee Directors</h2>
+        <p>Leadership and coordination of the committee.</p>
+    </div>
+
+    <div class="committee-directors-grid">
+
+        {% for director in directors %}
+
+        <article class="committee-director-card">
+
+            <div class="profile-avatar">
+                {{ director.first_name[0] }}{{ director.last_name[0] }}
+            </div>
+
+            <div class="committee-member-identity">
+
+                <strong>
+                    {{ director.first_name }}
+                    {{ director.last_name }}
+                </strong>
+
+                <span>Committee Director</span>
+
+                <span class="account-status status-{{ director.status }}">
+                    {{ director.status | capitalize }}
+                </span>
+
+            </div>
+
+            <a href="{{ url_for('edit_server', server_id=director.id) }}"
+               class="edit-server-button"
+               aria-label="Edit {{ director.first_name }} {{ director.last_name }}">
+
+                <i data-lucide="pencil"></i>
+                Edit
+
+            </a>
+
+        </article>
+
+        {% else %}
+
+        <p class="committee-empty-state">
+            No directors have been assigned to this committee.
+        </p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+<!-- Assigned committee servers -->
+<section class="committee-detail-panel">
+
+    <div class="committee-panel-heading">
+        <h2>Committee Servers</h2>
+        <p>Members assigned to serve within this committee.</p>
+    </div>
+
+    <div class="committee-table-wrapper">
+
+        <table class="committee-members-table">
+
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Username</th>
+                    <th>Position</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for server in servers %}
+
+                <tr>
+
+                    <td>
+                        <strong>
+                            {{ server.first_name }}
+                            {{ server.last_name }}
+                        </strong>
+                    </td>
+
+                    <td>{{ server.username }}</td>
+
+                    <td>{{ server.position | capitalize }}</td>
+
+                    <td>
+                        <span class="account-status status-{{ server.status }}">
+                            {{ server.status | capitalize }}
+                        </span>
+                    </td>
+
+                    <td>
+                        <a href="{{ url_for('edit_server', server_id=server.id) }}"
+                           class="edit-server-button"
+                           aria-label="Edit {{ server.first_name }} {{ server.last_name }}">
+
+                            <i data-lucide="pencil"></i>
+                            Edit
+
+                        </a>
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="5" class="committee-empty-state">
+                        No servers have been assigned to this committee.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+{% endblock %}

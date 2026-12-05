@@ -38,6 +38,8 @@ class Server(UserMixin):
         self.email = row["email"]
         self.role = row["role"]
         self.status = row["status"]
+        # Current account session version
+        self.session_version = row["session_version"]
 
     @property
     def is_active(self):

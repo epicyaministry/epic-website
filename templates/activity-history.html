@@ -1,0 +1,213 @@
+{% extends "portal-base.html" %}
+
+{% block title %}Activity History | EPIC{% endblock %}
+
+{% block page_title %}Activity History{% endblock %}
+
+{% block content %}
+
+<!-- Activity history introduction -->
+<section class="dashboard-welcome">
+
+    <span class="section-label">ADMINISTRATION</span>
+
+    <h1>Activity History</h1>
+
+    <p>
+        Monitor administrative actions and account changes
+        across the EPIC Servers Portal.
+    </p>
+
+</section>
+
+<!-- Administrative activity statistics -->
+<section class="activity-stats">
+
+    <article class="activity-stat-card">
+
+        <i data-lucide="history"></i>
+
+        <span>Total Activities</span>
+
+        <strong>{{ total_activities }}</strong>
+
+    </article>
+
+    <article class="activity-stat-card">
+
+        <i data-lucide="user-cog"></i>
+
+        <span>Account Updates</span>
+
+        <strong>{{ account_updates }}</strong>
+
+    </article>
+
+</section>
+
+<!-- Activity search and filters -->
+<section class="activity-toolbar">
+
+    <div class="activity-search">
+
+        <i data-lucide="search"></i>
+
+        <input
+            type="search"
+            id="activity-search"
+            placeholder="Search activity..."
+            aria-label="Search administrative activity"
+        >
+
+    </div>
+
+    <select id="activity-filter" aria-label="Filter activities">
+
+        <option value="all">All Activities</option>
+        <option value="server_updated">Account Updates</option>
+        <option value="server_deactivated">Account Deactivations</option>
+        <option value="server_reactivated">Account Reactivations</option>
+
+    </select>
+
+</section>
+
+<!-- Administrative activity records -->
+<section class="activity-list" id="activity-list">
+
+    {% for activity in activities %}
+
+    <article
+        class="activity-card"
+        data-action="{{ activity.action }}"
+    >
+
+        <div class="activity-card-header">
+
+            <!-- Display an icon based on the administrative action -->
+<div class="activity-icon {{ activity.action }}">
+
+    {% if activity.action == "server_deactivated" %}
+
+        <i data-lucide="user-x"></i>
+
+    {% elif activity.action == "server_reactivated" %}
+
+        <i data-lucide="user-check"></i>
+
+    {% else %}
+
+        <i data-lucide="user-cog"></i>
+
+    {% endif %}
+
+</div>
+
+            <div class="activity-information">
+
+                <h3>
+                    {{ activity.action.replace('_', ' ').title() }}
+                </h3>
+
+                <p>
+                    {{ activity.actor_username }}
+                    modified
+                    <strong>{{ activity.target_username }}</strong>
+                </p>
+
+                <span class="activity-timestamp">
+                    <i data-lucide="clock"></i>
+                    {{ activity.formatted_timestamp }}
+                </span>
+
+            </div>
+
+        </div>
+
+        <!-- Expandable account modification details -->
+        <details class="activity-details">
+
+            <summary>View Changes</summary>
+
+            <div class="activity-comparison">
+
+                <div class="activity-before">
+
+                    <h4>Before</h4>
+
+                    {% for key, value in activity.details.before.items() %}
+
+                    <div class="activity-detail-row">
+
+                        <span>
+                            {{ key.replace('_', ' ').title() }}
+                        </span>
+
+                        <strong>{{ value }}</strong>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+                <div class="activity-after">
+
+                    <h4>After</h4>
+
+                    {% for key, value in activity.details.after.items() %}
+
+                    <div class="activity-detail-row">
+
+                        <span>
+                            {{ key.replace('_', ' ').title() }}
+                        </span>
+
+                        <strong>{{ value }}</strong>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </details>
+
+    </article>
+
+    {% else %}
+
+    <!-- Display when no administrative activities exist -->
+    <div class="activity-empty">
+
+        <i data-lucide="clipboard-list"></i>
+
+        <h3>No activity recorded yet</h3>
+
+        <p>
+            Administrative changes will appear here.
+        </p>
+
+    </div>
+
+    {% endfor %}
+
+</section>
+
+<!-- Display when no activities match the search -->
+<div class="activity-empty" id="activity-no-results" hidden>
+
+    <i data-lucide="search-x"></i>
+
+    <h3>No matching activities</h3>
+
+    <p>Try a different search or change your filter.</p>
+
+</div>
+
+<!-- Activity history search and filtering -->
+<script src="{{ url_for('static', filename='activity-history.js') }}"></script>
+
+{% endblock %}

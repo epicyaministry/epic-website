@@ -30,7 +30,41 @@ def initialize_database():
     # Create a cursor to execute SQL commands
     cursor = connection.cursor()
 
-    # Create the members table
+        # Create the public EPIC membership registration table
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS members (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+            first_name TEXT NOT NULL,
+
+            last_name TEXT NOT NULL,
+
+            email TEXT NOT NULL COLLATE NOCASE UNIQUE,
+
+            phone TEXT NOT NULL,
+
+            age INTEGER NOT NULL
+                CHECK(age BETWEEN 18 AND 35),
+
+            city TEXT NOT NULL,
+
+            language TEXT NOT NULL,
+
+            parish TEXT,
+
+            referral TEXT,
+
+            expectations TEXT,
+
+            consent INTEGER NOT NULL
+                CHECK(consent = 1),
+
+            status TEXT NOT NULL DEFAULT 'pending',
+
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        )
+    """)
+    
         # Create the EPIC servers table
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS servers (
@@ -45,6 +79,8 @@ def initialize_database():
             email TEXT NOT NULL COLLATE NOCASE UNIQUE,
 
             password_hash TEXT,
+
+            session_version INTEGER NOT NULL DEFAULT 1,
 
             role TEXT NOT NULL DEFAULT 'server'
                 CHECK(role IN (
@@ -174,6 +210,53 @@ def initialize_database():
         ON CONFLICT(name) DO NOTHING
     """, epic_committees)
 
+        # Create secure account activation and password reset tokens
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS account_tokens (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+
+            server_id INTEGER NOT NULL,
+
+            token_hash TEXT NOT NULL UNIQUE,
+
+            purpose TEXT NOT NULL
+                CHECK(purpose IN (
+                    'activation',
+                    'password_reset'
+                )),
+
+            expires_at TIMESTAMP NOT NULL,
+
+            used_at TIMESTAMP,
+
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+            FOREIGN KEY (server_id)
+                REFERENCES servers(id)
+                ON DELETE CASCADE
+        )
+    """)
+
+    # Create administrative audit history table
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS audit_logs (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            actor_id INTEGER NOT NULL,
+            actor_username TEXT NOT NULL,
+            target_id INTEGER NOT NULL,
+            target_username TEXT NOT NULL,
+            action TEXT NOT NULL,
+            details TEXT NOT NULL,
+            created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+        )
+    """)
+
+    # Improve audit history lookup performance
+    cursor.execute("""
+        CREATE INDEX IF NOT EXISTS idx_audit_target
+        ON audit_logs (target_id, created_at)
+    """)
+    
     # Save changes and close the connection
     connection.commit()
     connection.close()
